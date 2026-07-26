@@ -1,0 +1,11 @@
+Metadata-Version: 2.4
+Name: duomem
+Version: 0.1.0
+Summary: Dual-layer memory (MemOS-compatible + PostgreSQL raw evidence) for LongMemEval-S
+Requires-Python: >=3.11
+Requires-Dist: psycopg[binary]>=3.2
+Requires-Dist: sentence-transformers>=3.0
+Requires-Dist: openai>=1.60
+Requires-Dist: tiktoken>=0.8
+Requires-Dist: tqdm>=4.66
+Requires-Dist: numpy>=1.26

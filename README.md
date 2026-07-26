@@ -1,0 +1,74 @@
+# DuoMem — 双层记忆系统(MemOS + PostgreSQL)
+
+面向华为「难题5:面向长期运行 LLM Agent 的高效记忆构建和查询算法」的实现。
+
+- 设计方案:[docs/设计方案_MemOS+PG长期记忆系统.md](docs/设计方案_MemOS+PG长期记忆系统.md)
+- 测试结果报告:[docs/测试结果_LongMemEval-S_500题_20260726.md](docs/测试结果_LongMemEval-S_500题_20260726.md)
+- 复测指南:[docs/测试说明_LongMemEval-S.md](docs/测试说明_LongMemEval-S.md)
+
+核心思想(与设计方案 §3 对应):
+
+- **构建零 API token**:原文全量入 PostgreSQL(rawstore schema),本地 embedding(MPS)
+  + PG 全文检索索引;可选的记忆抽取层用本地小模型(OpenAI-compatible 端点,如
+  Ollama/vLLM/MLX),不消耗任何计费 token。
+- **双层存储**:摘要/记忆条目只做索引键(memos schema,MemOS postgres 后端表结构),
+  原文才是证据;回答前沿 provenance 回填原文。
+- **查询预算硬约束**:向量+BM25(RRF)混合召回 → bge-reranker 交叉重排 → 邻近轮证据
+  回填 → 题型路由 → token 预算装载(默认 6K)→ GPT-4.1-mini 单次作答(全链路唯一
+  API 调用)。
+- **评测口径**:LongMemEval-S cleaned 500 题,官方分题型 judge prompt
+  (gpt-4o-2024-08-06),与本机既有 MemOS-LedgerMem-PG 项目的冻结实验完全同口径,
+  可直接对比(其 main 底座为 78.6%)。
+
+## 给复测者:一键测试
+
+```bash
+export OPENROUTER_API_KEY=sk-or-...
+export DUOMEM_DATASET=/abs/path/longmemeval_s_cleaned.json
+bash scripts/run_longmemeval.sh all
+```
+
+完整说明(环境要求、数据集下载与 SHA 校验、分阶段命令、结果解读、排障):
+[docs/测试说明_LongMemEval-S.md](docs/测试说明_LongMemEval-S.md)。
+
+## 快速开始
+
+```bash
+# 1. 基础设施:PG(pgvector)+ venv(本机 docker compose 插件不可用,直接 docker run)
+docker run --name duomem-pg -e POSTGRES_DB=duomem -e POSTGRES_USER=duomem \
+  -e POSTGRES_PASSWORD=duomem -p 54331:5432 -v duomem_pgdata:/var/lib/postgresql/data \
+  -d pgvector/pgvector:pg16
+uv venv --python 3.12 && uv pip install -p .venv/bin/python -e .
+
+# 2. 构建(零 API token;embedding 在 Apple MPS 上本地计算)
+python -m duomem.cli initdb
+python -m duomem.cli ingest          # 解析数据集、session 去重入库、分块、FTS
+python -m duomem.cli embed           # 本地 embedding(可中断续跑)
+
+# 3. 查询 + 评测
+export OPENROUTER_API_KEY=...        # Reader/Judge 经 OpenRouter
+python -m duomem.cli run --limit 12  # 12 题冒烟
+python -m duomem.cli run             # 全量 500 题 Reader
+python -m duomem.cli judge           # 官方 judge
+python -m duomem.cli report          # 精度分项 + 四象限 token 账本
+```
+
+## 冻结结果(v1,2026-07-26)
+
+LongMemEval-S cleaned 500 题,官方分题型 judge(gpt-4o-2024-08-06):
+
+- **总精度 75.80%(379/500)**;分项:assistant 98.2 / user 87.1 / knowledge-update 83.3 /
+  preference 73.3 / temporal 71.4 / multi-session 60.9
+- **构建 API token = 0**(本地 embedding:19,195 sessions / 199,509 messages / 253,956 chunks)
+- **查询 token**:平均 6,003/题,最大 6,216(门限 9,190)
+- strict session recall 88.09% / fractional 90.67%(弃答题除外)
+- 产物:`results/duomem-v1.{predictions,judgments}.jsonl` + `duomem-v1.run.log`
+
+消融结论(产物已清理,仅留结论):候选池加倍或预算提到 8K 均降精度
+(74.8%/73.4%),瓶颈在重排器深池排序精度而非召回量;v1 配置为最优冻结版。
+
+## 目录
+
+- `duomem/` 包:`ingest`(构建)、`retrieve`/`rerank`/`evidence`(查询)、
+  `reader`/`judge`(评测)、`memlayer`(MemOS 记忆抽取层,可选档)
+- `results/` 运行产物(预测、判分、账本;gitignored)

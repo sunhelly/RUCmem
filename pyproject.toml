@@ -1,0 +1,20 @@
+[project]
+name = "duomem"
+version = "0.1.0"
+description = "Dual-layer memory (MemOS-compatible + PostgreSQL raw evidence) for LongMemEval-S"
+requires-python = ">=3.11"
+dependencies = [
+    "psycopg[binary]>=3.2",
+    "sentence-transformers>=3.0",
+    "openai>=1.60",
+    "tiktoken>=0.8",
+    "tqdm>=4.66",
+    "numpy>=1.26",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["duomem"]

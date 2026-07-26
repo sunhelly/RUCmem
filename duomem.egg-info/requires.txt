@@ -1,0 +1,6 @@
+psycopg[binary]>=3.2
+sentence-transformers>=3.0
+openai>=1.60
+tiktoken>=0.8
+tqdm>=4.66
+numpy>=1.26
