@@ -1,19 +1,20 @@
-"""Optional MemOS memory layer (design doc §4.3-4.4).
+"""MemOS memory layer (design doc §4.3-4.4) — the "fine-by-local-SLM" profile.
 
 Extracts memory items from sessions with a LOCAL small model (any
 OpenAI-compatible endpoint: Ollama / vLLM / MLX / MemReader-4B) and writes them
 into MemOS-postgres-backend-compatible tables (memos.memories / memos.edges),
-with provenance back to rawstore. Zero billable tokens: the endpoint is local.
-
-This is the "fine-by-local-SLM" profile; the default 500-question run uses the
-zero-LLM build and does not require this module.
+with turn-level provenance back to rawstore. Zero billable tokens: the endpoint
+is local. When memos.memories is populated, retrieve.py automatically adds the
+R1 memory route to the same RRF leaderboard.
 """
 from __future__ import annotations
 
 import json
+import re
+import time
 import uuid
 
-from openai import OpenAI
+import urllib.request
 
 from .config import CFG
 from .db import connect
@@ -21,73 +22,157 @@ from .embedder import embed_passages
 
 NAMESPACE = uuid.UUID("d0a2b9a4-0000-4000-8000-000000000000")
 
-EXTRACT_PROMPT = """You extract long-term memory items from a conversation between a user and an assistant.
+EXTRACT_PROMPT = """You extract long-term memory items from a conversation between a user and an assistant. Each turn is prefixed with its index like [3].
 
 Session date: {date}
 
 Conversation:
 {transcript}
 
-Extract facts worth remembering about the user (preferences, life events, plans, attributes) and notable assistant contributions. Resolve relative dates against the session date. Write each memory in third person ("The user ...").
+Extract facts worth remembering long-term: the user's preferences, life events, plans, possessions, relationships, numbers, schedules, and notable assistant recommendations. Resolve relative dates ("yesterday", "next week") against the session date into absolute dates. Write each memory in third person ("The user ..."). For each memory give the turn index range it came from.
 
-Respond with JSON only:
-{{"memories": [{{"key": "short title", "value": "one-sentence memory with dates resolved", "type": "user|assistant|event"}}]}}"""
-
-
-def _local_client() -> OpenAI:
-    return OpenAI(base_url=CFG.local_llm_base_url, api_key="local", timeout=300)
+Respond with JSON only, no other text:
+{{"memories": [{{"key": "short title", "value": "one self-contained sentence with absolute dates", "type": "user|assistant|event", "turns": [start_index, end_index]}}]}}"""
 
 
-def extract_session(client: OpenAI, session_id: str, date: str, turns: list[tuple[int, str, str]]) -> list[dict]:
-    transcript = "\n".join(f"{role.upper()}: {content[:1200]}" for _, role, content in turns)
-    resp = client.chat.completions.create(
-        model=CFG.local_llm_model,
-        messages=[{"role": "user", "content": EXTRACT_PROMPT.format(date=date, transcript=transcript[:24000])}],
-        temperature=0,
-        response_format={"type": "json_object"},
+MEM_SCHEMA = {
+    "type": "object",
+    "properties": {"memories": {"type": "array", "items": {
+        "type": "object",
+        "properties": {
+            "key": {"type": "string"}, "value": {"type": "string"},
+            "type": {"type": "string"}, "turns": {"type": "array", "items": {"type": "integer"}},
+        },
+        "required": ["key", "value", "turns"],
+    }}},
+    "required": ["memories"],
+}
+
+
+def _native_chat(prompt: str) -> tuple[str, int]:
+    """Ollama native /api/chat with grammar-constrained JSON output, thinking off."""
+    root = CFG.local_llm_base_url.rsplit("/v1", 1)[0]
+    payload = {
+        "model": CFG.local_llm_model,
+        "messages": [{"role": "user", "content": prompt}],
+        "stream": False, "think": False, "format": MEM_SCHEMA,
+        "options": {"temperature": 0},
+    }
+    req = urllib.request.Request(
+        root + "/api/chat", json.dumps(payload).encode(), {"Content-Type": "application/json"}
     )
+    r = json.loads(urllib.request.urlopen(req, timeout=600).read())
+    tokens = int(r.get("prompt_eval_count") or 0) + int(r.get("eval_count") or 0)
+    return r["message"]["content"] or "", tokens
+
+
+def _lenient_json(text: str) -> dict:
+    """Parse model output that may carry <think> blocks or code fences."""
+    text = re.sub(r"<think>.*?</think>", "", text, flags=re.S)
+    text = re.sub(r"```(?:json)?", "", text)
+    start, end = text.find("{"), text.rfind("}")
+    if start < 0 or end <= start:
+        return {}
     try:
-        items = json.loads(resp.choices[0].message.content or "{}").get("memories", [])
+        return json.loads(text[start : end + 1])
     except json.JSONDecodeError:
-        return []
+        return {}
+
+
+def extract_session(session_id: str, date: str, turns: list[tuple[int, str, str]]):
+    transcript = "\n".join(f"[{i}] {role.upper()}: {content[:1200]}" for i, role, content in turns)
+    content, tokens = _native_chat(EXTRACT_PROMPT.format(date=date, transcript=transcript[:24000]))
+    data = _lenient_json(content)
+    last_idx = turns[-1][0] if turns else 0
     out = []
-    for it in items:
-        if isinstance(it, dict) and it.get("value"):
-            out.append({
-                "key": str(it.get("key", ""))[:120],
-                "value": str(it["value"])[:1000],
-                "type": str(it.get("type", "user")),
-                "session_id": session_id,
-                "turn_span": [turns[0][0], turns[-1][0]],
-                "date": date,
-            })
-    return out
+    for it in data.get("memories", []):
+        if not (isinstance(it, dict) and it.get("value")):
+            continue
+        span = it.get("turns") or [turns[0][0], last_idx]
+        try:
+            s, e = int(span[0]), int(span[-1])
+        except (TypeError, ValueError, IndexError):
+            s, e = turns[0][0], last_idx
+        s = max(0, min(s, last_idx))
+        e = max(s, min(e, last_idx))
+        out.append({
+            "key": str(it.get("key", ""))[:120],
+            "value": str(it["value"])[:1000],
+            "type": str(it.get("type", "user")),
+            "session_id": session_id,
+            "turn_span": [s, e],
+            "date": date,
+        })
+    return out, tokens
 
 
-def extract_all(limit_sessions: int | None = None) -> None:
-    client = _local_client()
+def _subset_qids(n_per_type: int | None) -> list[str] | None:
+    """First n questions of each type in dataset order (the paired dev-gate subset)."""
+    if not n_per_type:
+        return None
+    from .dataset import questions
+
+    seen: dict[str, int] = {}
+    qids = []
+    for q in questions():
+        if seen.get(q.question_type, 0) < n_per_type:
+            seen[q.question_type] = seen.get(q.question_type, 0) + 1
+            qids.append(q.question_id)
+    return qids
+
+
+def extract_all(limit_sessions: int | None = None, questions_per_type: int | None = None) -> None:
+    qids = _subset_qids(questions_per_type)
+    t0 = time.time()
+    local_tokens = 0
     with connect() as conn:
         done = {
             r[0] for r in conn.execute(
                 "SELECT DISTINCT properties->>'session_id' FROM memos.memories"
             ).fetchall()
         }
-        sids = [r for (r,) in conn.execute(
-            "SELECT DISTINCT h.session_id FROM rawstore.haystacks h ORDER BY 1"
-        ).fetchall() if r not in done]
+        if qids:
+            rows = conn.execute(
+                "SELECT DISTINCT session_id FROM rawstore.haystacks WHERE question_id = ANY(%s) ORDER BY 1",
+                (qids,),
+            ).fetchall()
+        else:
+            rows = conn.execute(
+                "SELECT DISTINCT session_id FROM rawstore.haystacks ORDER BY 1"
+            ).fetchall()
+        sids = [r for (r,) in rows if r not in done]
         if limit_sessions:
             sids = sids[:limit_sessions]
-        print(f"memlayer: {len(sids)} sessions to extract via {CFG.local_llm_model}")
+        print(f"memlayer: {len(sids)} sessions to extract via {CFG.local_llm_model}"
+              + (f" (subset: {questions_per_type}/type = {len(qids)} questions)" if qids else ""), flush=True)
 
-        for n, sid in enumerate(sids, 1):
-            date = conn.execute(
-                "SELECT session_date FROM rawstore.haystacks WHERE session_id=%s LIMIT 1", (sid,)
-            ).fetchone()[0]
-            turns = conn.execute(
-                "SELECT turn_idx, role, content FROM rawstore.messages"
-                " WHERE session_id=%s ORDER BY turn_idx", (sid,)
-            ).fetchall()
-            items = extract_session(client, sid, date, turns)
+        from concurrent.futures import ThreadPoolExecutor
+
+        def fetch_and_extract(sid):
+            with connect() as c2:
+                date = c2.execute(
+                    "SELECT session_date FROM rawstore.haystacks WHERE session_id=%s LIMIT 1", (sid,)
+                ).fetchone()[0]
+                turns = c2.execute(
+                    "SELECT turn_idx, role, content FROM rawstore.messages"
+                    " WHERE session_id=%s ORDER BY turn_idx", (sid,)
+                ).fetchall()
+            items, tok = extract_session(sid, date, turns)
+            return items, tok
+
+        n_items = 0
+        pool = ThreadPoolExecutor(max_workers=4)
+        futures = {pool.submit(fetch_and_extract, sid): sid for sid in sids}
+        from concurrent.futures import as_completed
+
+        for n, fut in enumerate(as_completed(futures), 1):
+            sid = futures[fut]
+            try:
+                items, tok = fut.result()
+            except Exception as exc:
+                print(f"memlayer ERROR {sid}: {exc}", flush=True)
+                continue
+            local_tokens += tok
             if items:
                 vecs = embed_passages([it["value"] for it in items])
                 with conn.cursor() as cur:
@@ -104,14 +189,19 @@ def extract_all(limit_sessions: int | None = None) -> None:
                             for it, v in zip(items, vecs)
                         ],
                     )
+                n_items += len(items)
             conn.commit()
             if n % 20 == 0:
-                print(f"memlayer: {n}/{len(sids)} sessions", flush=True)
-    print("memlayer extraction done")
+                rate = n / max(time.time() - t0, 1e-9)
+                eta = (len(sids) - n) / max(rate, 1e-9) / 60
+                print(f"memlayer: {n}/{len(sids)} sessions | {n_items} items | "
+                      f"{local_tokens/1000:.0f}K local tokens | {rate:.2f}/s | ETA {eta:.0f} min", flush=True)
+    print(f"memlayer done: {len(sids)} sessions, {n_items} items, {local_tokens/1000:.0f}K local tokens "
+          f"(API tokens: 0) in {(time.time()-t0)/60:.1f} min")
 
 
 def memory_route(conn, question_id: str, qvec: str, k: int = 20):
-    """Optional extra recall route over extracted memories (used when populated)."""
+    """R1 recall route over extracted memories (auto-enabled when populated)."""
     return conn.execute(
         """
         SELECT m.properties->>'session_id',
