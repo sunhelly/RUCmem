@@ -1,10 +1,11 @@
-# DuoMem — 双层记忆系统(MemOS + PostgreSQL)
+# RUCmem — 双层记忆系统(MemOS + PostgreSQL)
 
 面向华为「难题5:面向长期运行 LLM Agent 的高效记忆构建和查询算法」的实现。
 
 - 设计方案:[docs/设计方案_MemOS+PG长期记忆系统.md](docs/设计方案_MemOS+PG长期记忆系统.md)
 - 测试结果报告:[docs/测试结果_LongMemEval-S_500题_20260726.md](docs/测试结果_LongMemEval-S_500题_20260726.md)
 - 复测指南:[docs/测试说明_LongMemEval-S.md](docs/测试说明_LongMemEval-S.md)
+- 汇报 PPT:[docs/RUCmem_三页汇报.pptx](docs/RUCmem_三页汇报.pptx)
 
 核心思想(与设计方案 §3 对应):
 
@@ -24,7 +25,7 @@
 
 ```bash
 export OPENROUTER_API_KEY=sk-or-...
-export DUOMEM_DATASET=/abs/path/longmemeval_s_cleaned.json
+export RUCMEM_DATASET=/abs/path/longmemeval_s_cleaned.json
 bash scripts/run_longmemeval.sh all
 ```
 
@@ -35,22 +36,22 @@ bash scripts/run_longmemeval.sh all
 
 ```bash
 # 1. 基础设施:PG(pgvector)+ venv(本机 docker compose 插件不可用,直接 docker run)
-docker run --name duomem-pg -e POSTGRES_DB=duomem -e POSTGRES_USER=duomem \
-  -e POSTGRES_PASSWORD=duomem -p 54331:5432 -v duomem_pgdata:/var/lib/postgresql/data \
+docker run --name rucmem-pg -e POSTGRES_DB=rucmem -e POSTGRES_USER=rucmem \
+  -e POSTGRES_PASSWORD=rucmem -p 54331:5432 -v rucmem_pgdata:/var/lib/postgresql/data \
   -d pgvector/pgvector:pg16
 uv venv --python 3.12 && uv pip install -p .venv/bin/python -e .
 
 # 2. 构建(零 API token;embedding 在 Apple MPS 上本地计算)
-python -m duomem.cli initdb
-python -m duomem.cli ingest          # 解析数据集、session 去重入库、分块、FTS
-python -m duomem.cli embed           # 本地 embedding(可中断续跑)
+python -m rucmem.cli initdb
+python -m rucmem.cli ingest          # 解析数据集、session 去重入库、分块、FTS
+python -m rucmem.cli embed           # 本地 embedding(可中断续跑)
 
 # 3. 查询 + 评测
 export OPENROUTER_API_KEY=...        # Reader/Judge 经 OpenRouter
-python -m duomem.cli run --limit 12  # 12 题冒烟
-python -m duomem.cli run             # 全量 500 题 Reader
-python -m duomem.cli judge           # 官方 judge
-python -m duomem.cli report          # 精度分项 + 四象限 token 账本
+python -m rucmem.cli run --limit 12  # 12 题冒烟
+python -m rucmem.cli run             # 全量 500 题 Reader
+python -m rucmem.cli judge           # 官方 judge
+python -m rucmem.cli report          # 精度分项 + 四象限 token 账本
 ```
 
 ## 冻结结果(v1,2026-07-26)
@@ -62,13 +63,13 @@ LongMemEval-S cleaned 500 题,官方分题型 judge(gpt-4o-2024-08-06):
 - **构建 API token = 0**(本地 embedding:19,195 sessions / 199,509 messages / 253,956 chunks)
 - **查询 token**:平均 6,003/题,最大 6,216(门限 9,190)
 - strict session recall 88.09% / fractional 90.67%(弃答题除外)
-- 产物:`results/duomem-v1.{predictions,judgments}.jsonl` + `duomem-v1.run.log`
+- 产物:`results/rucmem-v1.{predictions,judgments}.jsonl` + `rucmem-v1.run.log`
 
 消融结论(产物已清理,仅留结论):候选池加倍或预算提到 8K 均降精度
 (74.8%/73.4%),瓶颈在重排器深池排序精度而非召回量;v1 配置为最优冻结版。
 
 ## 目录
 
-- `duomem/` 包:`ingest`(构建)、`retrieve`/`rerank`/`evidence`(查询)、
+- `rucmem/` 包:`ingest`(构建)、`retrieve`/`rerank`/`evidence`(查询)、
   `reader`/`judge`(评测)、`memlayer`(MemOS 记忆抽取层,可选档)
 - `results/` 运行产物(预测、判分、账本;gitignored)

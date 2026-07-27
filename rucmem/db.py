@@ -64,7 +64,7 @@ CREATE TABLE IF NOT EXISTS memos.memories (
     memory     TEXT NOT NULL,
     properties JSONB NOT NULL DEFAULT '{{}}',
     embedding  vector({CFG.embed_dim}),
-    user_name  TEXT NOT NULL DEFAULT 'duomem'
+    user_name  TEXT NOT NULL DEFAULT 'rucmem'
 );
 CREATE INDEX IF NOT EXISTS memories_props_idx ON memos.memories USING gin (properties);
 

@@ -1,4 +1,4 @@
-# DuoMem 测试结果报告 — LongMemEval-S 500 题(2026-07-26)
+# RUCmem 测试结果报告 — LongMemEval-S 500 题(2026-07-26)
 
 > 实验主机:Apple M5 Pro / 48GB RAM / macOS(Darwin 25.5)。
 > 数据集:LongMemEval-S cleaned 500 题,SHA-256
@@ -39,7 +39,7 @@
 
 ### 1.4 对题目三项指标
 
-| 题目指标 | 参照(RecMem 论文 Table 2,GPT-4.1-mini) | DuoMem v1 | 判定 |
+| 题目指标 | 参照(RecMem 论文 Table 2,GPT-4.1-mini) | RUCmem v1 | 判定 |
 |---|---|---|---|
 | 构建 token 降 ≥50% | SOTA MemoryOS 669.2K | **0(API 口径,-100%)** | ✅ |
 | 查询 token 不增加 | MemoryOS 9.19K / RecMem 5.89K | **6.00K** | ✅(< MemoryOS;≈ RecMem) |
@@ -71,13 +71,13 @@
 | Mem0 | 71.2 | 1,626.5K | 2.0K |
 | A-Mem | 71.6 | 1,264.3K | 15.46K |
 | MemoryOS | 74.4 | 669.2K | 9.19K |
-| **DuoMem v1(本项目)** | **75.8** | **0** | **6.0K** |
+| **RUCmem v1(本项目)** | **75.8** | **0** | **6.0K** |
 | RecMem(出题方,华为云/理论实验室) | 76.8 | 365.5K | 5.89K |
 | MemOS-LedgerMem-PG main(本机 Codex 项目) | 78.6 | 0 | ~7.8K |
 
-- DuoMem 超过题目表格全部基线,与 RecMem 差 1 个点(但构建成本为其 0%)。
+- RUCmem 超过题目表格全部基线,与 RecMem 差 1 个点(但构建成本为其 0%)。
 - 与本机 Codex 项目(78.6%)的差距主要在 multi-session(60.9 vs ~64.7)与
-  single-session-user(87.1 vs 95.7);DuoMem 在 preference 上明显更强
+  single-session-user(87.1 vs 95.7);RUCmem 在 preference 上明显更强
   (73.3 vs 50.0),验证了题型路由 prompt 的价值。
 - 距 89.3%(74.4×1.2)门槛差 68 题。注意:LongMemEval 原论文 Oracle
   (检索完美)下 GPT-4o 仅 87.0%,89.3 大概率超出 GPT-4.1-mini 量级作答模型
@@ -97,7 +97,7 @@
 
 | 文件 | 内容 |
 |---|---|
-| `results/duomem-v1.predictions.jsonl` | 500 条预测(含每题证据 session、token 数、耗时) |
-| `results/duomem-v1.judgments.jsonl` | 500 条官方 judge 判分 |
-| `results/duomem-v1.run.log` | 运行日志(含最终报告) |
-| `results/duomem-v1.report.txt` | report 命令输出存档 |
+| `results/rucmem-v1.predictions.jsonl` | 500 条预测(含每题证据 session、token 数、耗时) |
+| `results/rucmem-v1.judgments.jsonl` | 500 条官方 judge 判分 |
+| `results/rucmem-v1.run.log` | 运行日志(含最终报告) |
+| `results/rucmem-v1.report.txt` | report 命令输出存档 |

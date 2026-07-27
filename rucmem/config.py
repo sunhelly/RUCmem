@@ -10,30 +10,30 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 @dataclass
 class Config:
-    dsn: str = os.getenv("DUOMEM_DSN", "postgresql://duomem:duomem@127.0.0.1:54331/duomem")
+    dsn: str = os.getenv("RUCMEM_DSN", "postgresql://rucmem:rucmem@127.0.0.1:54331/rucmem")
     dataset_path: str = os.getenv(
-        "DUOMEM_DATASET",
+        "RUCMEM_DATASET",
         "/Users/xilin/Documents/Codex/2026-07-16/ni-ge/work/longmemeval_s_download/longmemeval_s_cleaned.json",
     )
     results_dir: Path = field(
-        default_factory=lambda: Path(os.getenv("DUOMEM_RESULTS", str(PROJECT_ROOT / "results")))
+        default_factory=lambda: Path(os.getenv("RUCMEM_RESULTS", str(PROJECT_ROOT / "results")))
     )
 
     # Local models (zero API tokens). MPS on Apple silicon.
-    embed_model: str = os.getenv("DUOMEM_EMBED_MODEL", "BAAI/bge-base-en-v1.5")
-    embed_dim: int = int(os.getenv("DUOMEM_EMBED_DIM", "768"))
+    embed_model: str = os.getenv("RUCMEM_EMBED_MODEL", "BAAI/bge-base-en-v1.5")
+    embed_dim: int = int(os.getenv("RUCMEM_EMBED_DIM", "768"))
     embed_query_prefix: str = "Represent this sentence for searching relevant passages: "
-    rerank_model: str = os.getenv("DUOMEM_RERANK_MODEL", "BAAI/bge-reranker-v2-m3")
-    device: str = os.getenv("DUOMEM_DEVICE", "mps")
+    rerank_model: str = os.getenv("RUCMEM_RERANK_MODEL", "BAAI/bge-reranker-v2-m3")
+    device: str = os.getenv("RUCMEM_DEVICE", "mps")
 
     # API models (the ONLY source of billable tokens; via OpenRouter by default).
-    api_base_url: str = os.getenv("DUOMEM_API_BASE", "https://openrouter.ai/api/v1")
-    reader_model: str = os.getenv("DUOMEM_READER_MODEL", "openai/gpt-4.1-mini")
-    judge_model: str = os.getenv("DUOMEM_JUDGE_MODEL", "openai/gpt-4o-2024-08-06")
+    api_base_url: str = os.getenv("RUCMEM_API_BASE", "https://openrouter.ai/api/v1")
+    reader_model: str = os.getenv("RUCMEM_READER_MODEL", "openai/gpt-4.1-mini")
+    judge_model: str = os.getenv("RUCMEM_JUDGE_MODEL", "openai/gpt-4o-2024-08-06")
 
     # Optional local extraction LLM for the MemOS memory layer (Ollama/vLLM/MLX endpoint).
-    local_llm_base_url: str = os.getenv("DUOMEM_LOCAL_LLM_BASE", "http://127.0.0.1:11434/v1")
-    local_llm_model: str = os.getenv("DUOMEM_LOCAL_LLM_MODEL", "qwen3:4b")
+    local_llm_base_url: str = os.getenv("RUCMEM_LOCAL_LLM_BASE", "http://127.0.0.1:11434/v1")
+    local_llm_model: str = os.getenv("RUCMEM_LOCAL_LLM_MODEL", "qwen3:4b")
 
     # Retrieval / budget knobs (design doc §6). v1 frozen configuration.
     chunk_token_cap: int = 360
@@ -45,9 +45,9 @@ class Config:
     expand_turns: int = 2
     block_token_cap: int = 1600
     turn_token_cap: int = 600
-    evidence_budget: int = int(os.getenv("DUOMEM_BUDGET", "6000"))
+    evidence_budget: int = int(os.getenv("RUCMEM_BUDGET", "6000"))
     reader_max_out: int = 512
-    workers: int = int(os.getenv("DUOMEM_WORKERS", "6"))
+    workers: int = int(os.getenv("RUCMEM_WORKERS", "6"))
 
     @property
     def api_key(self) -> str:

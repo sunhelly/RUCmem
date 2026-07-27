@@ -1,5 +1,5 @@
 [project]
-name = "duomem"
+name = "rucmem"
 version = "0.1.0"
 description = "Dual-layer memory (MemOS-compatible + PostgreSQL raw evidence) for LongMemEval-S"
 requires-python = ">=3.11"
@@ -17,4 +17,4 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
-packages = ["duomem"]
+packages = ["rucmem"]

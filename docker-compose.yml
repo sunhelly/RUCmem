@@ -1,16 +1,16 @@
 services:
   postgres:
     image: pgvector/pgvector:pg16
-    container_name: duomem-pg
+    container_name: rucmem-pg
     environment:
-      POSTGRES_DB: duomem
-      POSTGRES_USER: duomem
-      POSTGRES_PASSWORD: duomem
+      POSTGRES_DB: rucmem
+      POSTGRES_USER: rucmem
+      POSTGRES_PASSWORD: rucmem
     ports:
       - "54331:5432"
     volumes:
-      - duomem_pgdata:/var/lib/postgresql/data
+      - rucmem_pgdata:/var/lib/postgresql/data
     command: postgres -c shared_buffers=1GB -c work_mem=64MB -c maintenance_work_mem=512MB
 
 volumes:
-  duomem_pgdata:
+  rucmem_pgdata:

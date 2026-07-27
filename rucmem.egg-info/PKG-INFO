@@ -1,5 +1,5 @@
 Metadata-Version: 2.4
-Name: duomem
+Name: rucmem
 Version: 0.1.0
 Summary: Dual-layer memory (MemOS-compatible + PostgreSQL raw evidence) for LongMemEval-S
 Requires-Python: >=3.11

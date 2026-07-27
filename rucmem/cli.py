@@ -1,11 +1,11 @@
-"""CLI entry: python -m duomem.cli <command>."""
+"""CLI entry: python -m rucmem.cli <command>."""
 from __future__ import annotations
 
 import argparse
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(prog="duomem")
+    ap = argparse.ArgumentParser(prog="rucmem")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     sub.add_parser("initdb")
@@ -15,15 +15,15 @@ def main() -> None:
     sub.add_parser("stats")
 
     p = sub.add_parser("run")
-    p.add_argument("--run-id", default="duomem-v1")
+    p.add_argument("--run-id", default="rucmem-v1")
     p.add_argument("--limit", type=int)
     p.add_argument("--qtypes", nargs="*")
 
     p = sub.add_parser("judge")
-    p.add_argument("--run-id", default="duomem-v1")
+    p.add_argument("--run-id", default="rucmem-v1")
 
     p = sub.add_parser("report")
-    p.add_argument("--run-id", default="duomem-v1")
+    p.add_argument("--run-id", default="rucmem-v1")
 
     p = sub.add_parser("memlayer")
     p.add_argument("--limit-sessions", type=int)
