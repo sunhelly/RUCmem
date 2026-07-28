@@ -1,3 +1,359 @@
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
 reader: 10 questions to run (run_id=rucmem-utility3-60, budget=6000)
 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 10118.40it/s]
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 9127.65it/s]
+reader: 10/10 done
+reader finished: 10 new predictions -> /Users/xilin/work/RUCmem/results/rucmem-utility3-60.predictions.jsonl
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+reader: 10 questions to run (run_id=rucmem-utility3-60, budget=6000)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 10653.59it/s]
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 9566.92it/s]
+reader: 10/10 done
+reader finished: 10 new predictions -> /Users/xilin/work/RUCmem/results/rucmem-utility3-60.predictions.jsonl
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+reader: 10 questions to run (run_id=rucmem-utility3-60, budget=6000)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 10534.73it/s]
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 10143.20it/s]
+reader ERROR: Connection error.
+reader ERROR: Connection error.
+reader finished: 10 new predictions -> /Users/xilin/work/RUCmem/results/rucmem-utility3-60.predictions.jsonl
+'[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)' thrown while requesting HEAD https://huggingface.co/BAAI/bge-base-en-v1.5/resolve/main/adapter_config.json
+Retrying in 1s [Retry 1/5].
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/xilin/work/RUCmem/rucmem/cli.py", line 62, in <module>
+    main()
+  File "/Users/xilin/work/RUCmem/rucmem/cli.py", line 49, in main
+    run_reader(args.run_id, args.limit, set(args.qtypes) if args.qtypes else None)
+  File "/Users/xilin/work/RUCmem/rucmem/runner.py", line 110, in run_reader
+    cands = retrieve(conn, q.question_id, q.question)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/rucmem/retrieve.py", line 41, in retrieve
+    qvec = str(list(map(float, embed_query(query_text))))
+                               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/rucmem/embedder.py", line 36, in embed_query
+    return _embedder().encode(
+           ^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/rucmem/embedder.py", line 15, in _embedder
+    model = SentenceTransformer(CFG.embed_model, device=CFG.device)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/sentence_transformers/util/decorators.py", line 41, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/sentence_transformers/sentence_transformer/model.py", line 188, in __init__
+    super().__init__(
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/sentence_transformers/base/model.py", line 216, in __init__
+    modules, self.module_kwargs = self._load_modules(
+                                  ^^^^^^^^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/sentence_transformers/base/model.py", line 1002, in _load_modules
+    return self._load_config_modules(model_name_or_path, **load_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/sentence_transformers/base/model.py", line 1208, in _load_config_modules
+    module = module_class.load(
+             ^^^^^^^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/sentence_transformers/base/modules/transformer.py", line 2045, in load
+    return cls(model_name_or_path=model_name_or_path, **init_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/sentence_transformers/util/decorators.py", line 87, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/sentence_transformers/base/modules/transformer.py", line 639, in __init__
+    config, is_peft_model = self._load_config(model_name_or_path, backend, config_kwargs)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/sentence_transformers/base/modules/transformer.py", line 1662, in _load_config
+    adapter_config_file = find_adapter_config_file(
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/transformers/utils/peft_utils.py", line 84, in find_adapter_config_file
+    adapter_cached_filename = cached_file(
+                              ^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/transformers/utils/hub.py", line 293, in cached_file
+    file = cached_files(path_or_repo_id=path_or_repo_id, filenames=[filename], **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/transformers/utils/hub.py", line 527, in cached_files
+    raise e
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/transformers/utils/hub.py", line 437, in cached_files
+    hf_hub_download(
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 88, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1013, in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1147, in _hf_hub_download_to_cache_dir
+    _get_metadata_or_catch_error(
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1707, in _get_metadata_or_catch_error
+    metadata = get_hf_file_metadata(
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 88, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1615, in get_hf_file_metadata
+    response = _httpx_follow_relative_redirects_with_backoff(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 719, in _httpx_follow_relative_redirects_with_backoff
+    response = http_backoff(
+               ^^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 596, in http_backoff
+    return next(
+           ^^^^^
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 504, in _http_backoff_base
+    response = client.request(method=method, url=url, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/httpx/_client.py", line 825, in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/httpx/_client.py", line 901, in send
+    raise RuntimeError("Cannot send a request, as the client has been closed.")
+RuntimeError: Cannot send a request, as the client has been closed.
+reader: 10 questions to run (run_id=rucmem-utility3-60, budget=6000)
+'[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)' thrown while requesting HEAD https://huggingface.co/BAAI/bge-base-en-v1.5/resolve/main/adapter_config.json
+Retrying in 1s [Retry 1/5].
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/xilin/work/RUCmem/rucmem/cli.py", line 62, in <module>
+    main()
+  File "/Users/xilin/work/RUCmem/rucmem/cli.py", line 49, in main
+    run_reader(args.run_id, args.limit, set(args.qtypes) if args.qtypes else None)
+  File "/Users/xilin/work/RUCmem/rucmem/runner.py", line 110, in run_reader
+    cands = retrieve(conn, q.question_id, q.question)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/rucmem/retrieve.py", line 41, in retrieve
+    qvec = str(list(map(float, embed_query(query_text))))
+                               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/rucmem/embedder.py", line 36, in embed_query
+    return _embedder().encode(
+           ^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/rucmem/embedder.py", line 15, in _embedder
+    model = SentenceTransformer(CFG.embed_model, device=CFG.device)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/sentence_transformers/util/decorators.py", line 41, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/sentence_transformers/sentence_transformer/model.py", line 188, in __init__
+    super().__init__(
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/sentence_transformers/base/model.py", line 216, in __init__
+    modules, self.module_kwargs = self._load_modules(
+                                  ^^^^^^^^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/sentence_transformers/base/model.py", line 1002, in _load_modules
+    return self._load_config_modules(model_name_or_path, **load_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/sentence_transformers/base/model.py", line 1208, in _load_config_modules
+    module = module_class.load(
+             ^^^^^^^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/sentence_transformers/base/modules/transformer.py", line 2045, in load
+    return cls(model_name_or_path=model_name_or_path, **init_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/sentence_transformers/util/decorators.py", line 87, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/sentence_transformers/base/modules/transformer.py", line 639, in __init__
+    config, is_peft_model = self._load_config(model_name_or_path, backend, config_kwargs)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/sentence_transformers/base/modules/transformer.py", line 1662, in _load_config
+    adapter_config_file = find_adapter_config_file(
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/transformers/utils/peft_utils.py", line 84, in find_adapter_config_file
+    adapter_cached_filename = cached_file(
+                              ^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/transformers/utils/hub.py", line 293, in cached_file
+    file = cached_files(path_or_repo_id=path_or_repo_id, filenames=[filename], **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/transformers/utils/hub.py", line 527, in cached_files
+    raise e
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/transformers/utils/hub.py", line 437, in cached_files
+    hf_hub_download(
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 88, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1013, in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1147, in _hf_hub_download_to_cache_dir
+    _get_metadata_or_catch_error(
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1707, in _get_metadata_or_catch_error
+    metadata = get_hf_file_metadata(
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 88, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1615, in get_hf_file_metadata
+    response = _httpx_follow_relative_redirects_with_backoff(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 719, in _httpx_follow_relative_redirects_with_backoff
+    response = http_backoff(
+               ^^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 596, in http_backoff
+    return next(
+           ^^^^^
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 504, in _http_backoff_base
+    response = client.request(method=method, url=url, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/httpx/_client.py", line 825, in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/httpx/_client.py", line 901, in send
+    raise RuntimeError("Cannot send a request, as the client has been closed.")
+RuntimeError: Cannot send a request, as the client has been closed.
+reader: 10 questions to run (run_id=rucmem-utility3-60, budget=6000)
+'[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)' thrown while requesting HEAD https://huggingface.co/BAAI/bge-base-en-v1.5/resolve/main/adapter_config.json
+Retrying in 1s [Retry 1/5].
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/xilin/work/RUCmem/rucmem/cli.py", line 62, in <module>
+    main()
+  File "/Users/xilin/work/RUCmem/rucmem/cli.py", line 49, in main
+    run_reader(args.run_id, args.limit, set(args.qtypes) if args.qtypes else None)
+  File "/Users/xilin/work/RUCmem/rucmem/runner.py", line 110, in run_reader
+    cands = retrieve(conn, q.question_id, q.question)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/rucmem/retrieve.py", line 41, in retrieve
+    qvec = str(list(map(float, embed_query(query_text))))
+                               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/rucmem/embedder.py", line 36, in embed_query
+    return _embedder().encode(
+           ^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/rucmem/embedder.py", line 15, in _embedder
+    model = SentenceTransformer(CFG.embed_model, device=CFG.device)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/sentence_transformers/util/decorators.py", line 41, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/sentence_transformers/sentence_transformer/model.py", line 188, in __init__
+    super().__init__(
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/sentence_transformers/base/model.py", line 216, in __init__
+    modules, self.module_kwargs = self._load_modules(
+                                  ^^^^^^^^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/sentence_transformers/base/model.py", line 1002, in _load_modules
+    return self._load_config_modules(model_name_or_path, **load_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/sentence_transformers/base/model.py", line 1208, in _load_config_modules
+    module = module_class.load(
+             ^^^^^^^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/sentence_transformers/base/modules/transformer.py", line 2045, in load
+    return cls(model_name_or_path=model_name_or_path, **init_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/sentence_transformers/util/decorators.py", line 87, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/sentence_transformers/base/modules/transformer.py", line 639, in __init__
+    config, is_peft_model = self._load_config(model_name_or_path, backend, config_kwargs)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/sentence_transformers/base/modules/transformer.py", line 1662, in _load_config
+    adapter_config_file = find_adapter_config_file(
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/transformers/utils/peft_utils.py", line 84, in find_adapter_config_file
+    adapter_cached_filename = cached_file(
+                              ^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/transformers/utils/hub.py", line 293, in cached_file
+    file = cached_files(path_or_repo_id=path_or_repo_id, filenames=[filename], **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/transformers/utils/hub.py", line 527, in cached_files
+    raise e
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/transformers/utils/hub.py", line 437, in cached_files
+    hf_hub_download(
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 88, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1013, in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1147, in _hf_hub_download_to_cache_dir
+    _get_metadata_or_catch_error(
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1707, in _get_metadata_or_catch_error
+    metadata = get_hf_file_metadata(
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 88, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1615, in get_hf_file_metadata
+    response = _httpx_follow_relative_redirects_with_backoff(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 719, in _httpx_follow_relative_redirects_with_backoff
+    response = http_backoff(
+               ^^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 596, in http_backoff
+    return next(
+           ^^^^^
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 504, in _http_backoff_base
+    response = client.request(method=method, url=url, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/httpx/_client.py", line 825, in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/xilin/work/RUCmem/.venv/lib/python3.12/site-packages/httpx/_client.py", line 901, in send
+    raise RuntimeError("Cannot send a request, as the client has been closed.")
+RuntimeError: Cannot send a request, as the client has been closed.
+reader: 10 questions to run (run_id=rucmem-utility3-60, budget=6000)
+reader: 10 questions to run (run_id=rucmem-utility3-60, budget=6000)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 10986.07it/s]
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 10151.38it/s]
+reader ERROR: Connection error.
+reader ERROR: Connection error.
+reader ERROR: Connection error.
+reader ERROR: Connection error.
+reader ERROR: Connection error.
+reader: 10/10 done
+reader finished: 10 new predictions -> /Users/xilin/work/RUCmem/results/rucmem-utility3-60.predictions.jsonl
+reader: 10 questions to run (run_id=rucmem-utility3-60, budget=6000)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 11478.44it/s]
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 10153.76it/s]
+reader ERROR: Connection error.
+reader ERROR: Connection error.
+reader ERROR: Connection error.
+reader ERROR: Connection error.
+reader ERROR: Connection error.
+reader: 10/10 done
+reader finished: 10 new predictions -> /Users/xilin/work/RUCmem/results/rucmem-utility3-60.predictions.jsonl
+reader: 10 questions to run (run_id=rucmem-utility3-60, budget=6000)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 10330.16it/s]
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 9889.79it/s]
+reader ERROR: Connection error.
+reader ERROR: Connection error.
+reader ERROR: Connection error.
+reader: 10/10 done
+reader finished: 10 new predictions -> /Users/xilin/work/RUCmem/results/rucmem-utility3-60.predictions.jsonl
+reader: 10 questions to run (run_id=rucmem-utility3-60, budget=6000)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 11954.72it/s]
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 9716.71it/s]
+reader: 10/10 done
+reader finished: 10 new predictions -> /Users/xilin/work/RUCmem/results/rucmem-utility3-60.predictions.jsonl
+reader: 10 questions to run (run_id=rucmem-utility3-60, budget=6000)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 12589.43it/s]
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 9603.15it/s]
+reader: 10/10 done
+reader finished: 10 new predictions -> /Users/xilin/work/RUCmem/results/rucmem-utility3-60.predictions.jsonl
+reader: 10 questions to run (run_id=rucmem-utility3-60, budget=6000)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 10860.56it/s]
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 9734.49it/s]
+reader: 10/10 done
+reader finished: 10 new predictions -> /Users/xilin/work/RUCmem/results/rucmem-utility3-60.predictions.jsonl
+judge: 75 predictions (model=openai/gpt-4o-2024-08-06)
+judge: 25/75
+judge: 50/75
+judge: 75/75
+judge finished: 75 -> /Users/xilin/work/RUCmem/results/rucmem-utility3-60.judgments.jsonl
+
+=== rucmem-utility3-60: accuracy (75 judged) ===
+  knowledge-update                8/  10   80.00%
+  multi-session                   5/  10   50.00%
+  single-session-assistant       14/  15   93.33%
+  single-session-preference      10/  15   66.67%
+  single-session-user            13/  15   86.67%
+  temporal-reasoning              7/  10   70.00%
+  TOTAL                          57/  75   76.00%
+
+=== token ledger ===
+  build   API tokens : 0 (zero-LLM build; local embeddings only)
+  reader  prompt     : total 444,696  avg 5,929.3  max 6,191
+  reader  completion : total 8,006  avg 106.7
+  query   total/question avg: 6,036.0 (gate: <= 9,190)
+  judge   tokens     : 19,000 (evaluation cost, not query cost)
+
+=== evidence recall (n=75, abstention excluded) ===
+  strict session recall    : 88.00%
+  fractional session recall: 88.89%
+PAIRED (75): v1 57 vs UGRv3 57 | +1 ['32260d93'] / -1 ['b46e15ed']
+verified quotes: 31/860 = 4% | local probe tokens: 1312K
