@@ -45,6 +45,8 @@ class Config:
     expand_turns: int = 2
     block_token_cap: int = 1600
     turn_token_cap: int = 600
+    entity_k: int = int(os.getenv("RUCMEM_ENTITY_K", "40"))
+    entity_per_ent_k: int = int(os.getenv("RUCMEM_ENTITY_PER_ENT_K", "25"))
     evidence_budget: int = int(os.getenv("RUCMEM_BUDGET", "6000"))
     reader_max_out: int = 512
     workers: int = int(os.getenv("RUCMEM_WORKERS", "6"))

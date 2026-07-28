@@ -77,10 +77,23 @@ def retrieve(conn, question_id: str, query_text: str) -> list[Candidate]:
     ).fetchall()
     routes["msg_vec"] = [Candidate(*r) for r in rows]
 
-    if _memories_populated(conn):
+    # Memory route is opt-in so experiments control it explicitly (the shared DB
+    # may carry memories from feat/memlayer runs).
+    import os
+
+    if os.getenv("RUCMEM_USE_MEMORY_ROUTE") == "1" and _memories_populated(conn):
         from .memlayer import memory_route
 
         routes["memory"] = [Candidate(*r) for r in memory_route(conn, question_id, qvec)]
+
+    # Entity route (feat/entity-link): Mem0-style entity matching channel,
+    # zero-LLM — heuristic entity spans from the question, phrase-level FTS
+    # over chunks, ranked by (#distinct entities matched, best ts_rank).
+    from .entities import entity_route
+
+    ents = entity_route(conn, question_id, query_text)
+    if ents:
+        routes["entity"] = [Candidate(*r) for r in ents]
 
     return _fuse(routes)
 
