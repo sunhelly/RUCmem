@@ -8,9 +8,8 @@ READER_SYSTEM = (
     "Each excerpt starts with the date of its session. The excerpts are the only source of "
     "information about the user.\n"
     "{type_hint}\n"
-    "Work through the excerpts briefly if the question needs it, then give a clear, direct "
-    "final answer. If the excerpts do not contain the information needed to answer, say "
-    "clearly that you do not have that information."
+    "Answer the question directly and concisely. If the excerpts do not contain the "
+    "information needed to answer, say clearly that you do not have that information."
 )
 
 TYPE_HINTS = {
@@ -27,17 +26,13 @@ TYPE_HINTS = {
     ),
     "multi-session": (
         "Answering may require combining information from several different sessions. "
-        "If the question asks how many / how much / which ones: first list each distinct "
-        "item or event you find, one per line with its session date, merging repeated "
-        "mentions of the same item; then count the list and answer with that number. "
-        "Do not count the same item twice just because it appears in several excerpts."
+        "Consider all excerpts; enumerate and count carefully across sessions, and avoid "
+        "double-counting repeated mentions of the same fact or event."
     ),
     "temporal-reasoning": (
         "Pay careful attention to dates and to the order of events. Use explicit dates "
-        "mentioned in the text when available; otherwise use the session dates. For durations, "
-        "'how many days', or 'how long ago': first write down the exact dates involved "
-        "(e.g. start: 2023/05/02, end: 2023/06/15), then compute the difference step by step, "
-        "counting months and days carefully, and only then state the final number."
+        "mentioned in the text when available; otherwise use the session dates. When asked "
+        "about durations or 'how long ago', compute from the dates relative to today's date."
     ),
     "knowledge-update": (
         "Information about the user may have changed over time, and the excerpts (in "

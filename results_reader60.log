@@ -1,0 +1,55 @@
+reader: 10 questions to run (run_id=rucmem-reader-60, budget=6000)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 20483.62it/s]
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 22332.19it/s]
+reader: 10/10 done
+reader finished: 10 new predictions -> /Users/xilin/work/RUCmem/results/rucmem-reader-60.predictions.jsonl
+reader: 10 questions to run (run_id=rucmem-reader-60, budget=6000)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 21478.81it/s]
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 23878.57it/s]
+reader: 10/10 done
+reader finished: 10 new predictions -> /Users/xilin/work/RUCmem/results/rucmem-reader-60.predictions.jsonl
+reader: 10 questions to run (run_id=rucmem-reader-60, budget=6000)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 20753.04it/s]
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 25119.80it/s]
+reader: 10/10 done
+reader finished: 10 new predictions -> /Users/xilin/work/RUCmem/results/rucmem-reader-60.predictions.jsonl
+reader: 10 questions to run (run_id=rucmem-reader-60, budget=6000)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 9843.23it/s]
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 9968.56it/s]
+reader: 10/10 done
+reader finished: 10 new predictions -> /Users/xilin/work/RUCmem/results/rucmem-reader-60.predictions.jsonl
+reader: 10 questions to run (run_id=rucmem-reader-60, budget=6000)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 10498.55it/s]
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 23747.50it/s]
+reader: 10/10 done
+reader finished: 10 new predictions -> /Users/xilin/work/RUCmem/results/rucmem-reader-60.predictions.jsonl
+reader: 10 questions to run (run_id=rucmem-reader-60, budget=6000)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 21727.05it/s]
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 23776.62it/s]
+reader: 10/10 done
+reader finished: 10 new predictions -> /Users/xilin/work/RUCmem/results/rucmem-reader-60.predictions.jsonl
+judge: 60 predictions (model=openai/gpt-4o-2024-08-06)
+judge: 25/60
+judge: 50/60
+judge finished: 60 -> /Users/xilin/work/RUCmem/results/rucmem-reader-60.judgments.jsonl
+
+=== rucmem-reader-60: accuracy (60 judged) ===
+  knowledge-update                9/  10   90.00%
+  multi-session                   4/  10   40.00%
+  single-session-assistant        9/  10   90.00%
+  single-session-preference       9/  10   90.00%
+  single-session-user             9/  10   90.00%
+  temporal-reasoning              6/  10   60.00%
+  TOTAL                          46/  60   76.67%
+
+=== token ledger ===
+  build   API tokens : 0 (zero-LLM build; local embeddings only)
+  reader  prompt     : total 359,820  avg 5,997.0  max 6,250
+  reader  completion : total 8,532  avg 142.2
+  query   total/question avg: 6,139.2 (gate: <= 9,190)
+  judge   tokens     : 17,223 (evaluation cost, not query cost)
+
+=== evidence recall (n=60, abstention excluded) ===
+  strict session recall    : 86.67%
+  fractional session recall: 87.25%
+PAIRED (60): v1 46 vs READER 46 | +3 ['35a27287', '75832dbd', '852ce960'] / -3 ['6d550036', 'b46e15ed', 'gpt4_59149c77']

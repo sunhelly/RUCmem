@@ -1,0 +1,100 @@
+reader: 500 questions to run (run_id=rucmem-reader3-500, budget=6000)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 10832.23it/s]
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 10619.59it/s]
+reader: 10/500 done
+reader: 20/500 done
+reader: 30/500 done
+reader: 40/500 done
+reader: 50/500 done
+reader: 60/500 done
+reader: 70/500 done
+reader: 80/500 done
+reader: 90/500 done
+reader: 100/500 done
+reader: 110/500 done
+reader: 120/500 done
+reader: 130/500 done
+reader: 140/500 done
+reader: 150/500 done
+reader: 160/500 done
+reader: 170/500 done
+reader: 180/500 done
+reader: 190/500 done
+reader: 200/500 done
+reader: 210/500 done
+reader: 220/500 done
+reader: 230/500 done
+reader: 240/500 done
+reader: 250/500 done
+reader: 260/500 done
+reader: 270/500 done
+reader: 280/500 done
+reader: 290/500 done
+reader: 300/500 done
+reader: 310/500 done
+reader: 320/500 done
+reader: 330/500 done
+reader: 340/500 done
+reader: 350/500 done
+reader: 360/500 done
+reader: 370/500 done
+reader: 380/500 done
+reader: 390/500 done
+reader: 400/500 done
+reader: 410/500 done
+reader: 420/500 done
+reader: 430/500 done
+reader: 440/500 done
+reader: 450/500 done
+reader: 460/500 done
+reader: 470/500 done
+reader: 480/500 done
+reader: 490/500 done
+reader: 500/500 done
+reader finished: 500 new predictions -> /Users/xilin/work/RUCmem/results/rucmem-reader3-500.predictions.jsonl
+judge: 500 predictions (model=openai/gpt-4o-2024-08-06)
+judge: 25/500
+judge: 50/500
+judge: 75/500
+judge: 100/500
+judge: 125/500
+judge: 150/500
+judge: 175/500
+judge: 200/500
+judge: 225/500
+judge: 250/500
+judge: 275/500
+judge: 300/500
+judge: 325/500
+judge: 350/500
+judge: 375/500
+judge: 400/500
+judge: 425/500
+judge: 450/500
+judge: 475/500
+judge: 500/500
+judge finished: 500 -> /Users/xilin/work/RUCmem/results/rucmem-reader3-500.judgments.jsonl
+
+=== rucmem-reader3-500: accuracy (500 judged) ===
+  knowledge-update               66/  78   84.62%
+  multi-session                  82/ 133   61.65%
+  single-session-assistant       55/  56   98.21%
+  single-session-preference      24/  30   80.00%
+  single-session-user            61/  70   87.14%
+  temporal-reasoning             96/ 133   72.18%
+  TOTAL                         384/ 500   76.80%
+
+=== token ledger ===
+  build   API tokens : 0 (zero-LLM build; local embeddings only)
+  reader  prompt     : total 2,973,176  avg 5,946.4  max 6,237
+  reader  completion : total 33,032  avg 66.1
+  query   total/question avg: 6,012.4 (gate: <= 9,190)
+  judge   tokens     : 105,392 (evaluation cost, not query cost)
+
+=== evidence recall (n=470, abstention excluded) ===
+  strict session recall    : 88.09%
+  fractional session recall: 90.67%
+PAIRED (500): v1 379 vs READER3 384
+flips: +11 / -6
+up by type: Counter({'temporal-reasoning': 3, 'single-session-preference': 3, 'multi-session': 3, 'knowledge-update': 2})
+down by type: Counter({'multi-session': 2, 'temporal-reasoning': 2, 'single-session-preference': 1, 'knowledge-update': 1})
