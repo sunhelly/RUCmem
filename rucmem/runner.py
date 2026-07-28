@@ -90,6 +90,7 @@ def run_reader(run_id: str, limit: int | None = None, qtypes: set[str] | None = 
                         "reader_model": CFG.reader_model,
                         "budget": CFG.evidence_budget,
                         "api_seconds": round(dt, 3),
+                        "probe": meta.get("probe"),
                     })
                     n_done += 1
                     if n_done % 10 == 0:
@@ -107,8 +108,9 @@ def run_reader(run_id: str, limit: int | None = None, qtypes: set[str] | None = 
                 (q.question_id,),
             ).fetchall())
             cands = retrieve(conn, q.question_id, q.question)
-            blocks = build_evidence(
-                conn, q.question_type, q.question, cands, dates, n_turns, CFG.evidence_budget
+            blocks, ev_info = build_evidence(
+                conn, q.question_type, q.question, cands, dates, n_turns,
+                CFG.evidence_budget, q.question_date,
             )
             messages = reader_messages(q.question_type, q.question, q.question_date, blocks)
             meta = {
@@ -116,6 +118,7 @@ def run_reader(run_id: str, limit: int | None = None, qtypes: set[str] | None = 
                 "evidence_tokens": sum(b.tokens for b in blocks),
                 "n_blocks": len(blocks),
                 "local_prompt_tokens": sum(count(m["content"]) for m in messages),
+                "probe": ev_info.get("probe"),
             }
             futures.append(pool.submit(call_api, (q, messages, meta)))
             if len(futures) >= CFG.workers * 3:

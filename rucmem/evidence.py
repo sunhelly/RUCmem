@@ -68,7 +68,10 @@ def build_evidence(
     dates: dict[str, str],
     n_turns: dict[str, int],
     budget: int,
-) -> list[Block]:
+    question_date: str = "",
+) -> tuple[list[Block], dict]:
+    info: dict = {}
+
     # 1. cross-encoder rerank of fused candidates (local, free)
     pool = cands[: max(CFG.rerank_keep * 3, 90)]
     texts = [f"[{dates.get(c.session_id, '')}] {truncate(c.content, 460)}" for c in pool]
@@ -82,6 +85,27 @@ def build_evidence(
     for b in blocks:
         b.session_date = dates.get(b.session_id, "unknown date")
     blocks.sort(key=lambda b: -b.score)
+
+    # 2b. utility-guided ordering (UGR): local answerability probes re-order
+    # candidates by utility for answer ACCURACY instead of question similarity.
+    if CFG.utility_guide:
+        from .utility import probe_blocks, utility_scores
+
+        probed = blocks[: CFG.utility_probe_cap]
+        for b in probed:
+            _render(conn, b)
+        probes, local_tokens = probe_blocks(query_text, question_date, probed)
+        uscores = utility_scores(question_type, probed, probes)
+        info["probe"] = {
+            "n": len(probed),
+            "local_tokens": local_tokens,
+            "yes": sum(p["answerable"] == "yes" for p in probes),
+            "partial": sum(p["answerable"] == "partial" for p in probes),
+            "applied": any(s > 0 for s in uscores),
+        }
+        if info["probe"]["applied"]:  # all-"no" falls back to pure rerank order
+            order = sorted(zip(probed, uscores), key=lambda t: (-t[1], -t[0].score))
+            blocks = [b for b, _ in order] + blocks[CFG.utility_probe_cap:]
 
     # 3. type-aware selection under hard budget
     selected: list[Block] = []
@@ -105,4 +129,4 @@ def build_evidence(
     # 4. presentation order: chronological for time-sensitive types
     if question_type in ("temporal-reasoning", "knowledge-update"):
         selected.sort(key=lambda b: (parse_date(b.session_date) is None, parse_date(b.session_date) or 0))
-    return selected
+    return selected, info

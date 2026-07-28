@@ -77,7 +77,11 @@ def retrieve(conn, question_id: str, query_text: str) -> list[Candidate]:
     ).fetchall()
     routes["msg_vec"] = [Candidate(*r) for r in rows]
 
-    if _memories_populated(conn):
+    # Memory route is opt-in on this branch so experiments control it explicitly
+    # (memos.memories may be populated by feat/memlayer runs sharing this DB).
+    import os
+
+    if os.getenv("RUCMEM_USE_MEMORY_ROUTE") == "1" and _memories_populated(conn):
         from .memlayer import memory_route
 
         routes["memory"] = [Candidate(*r) for r in memory_route(conn, question_id, qvec)]

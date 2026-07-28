@@ -49,6 +49,10 @@ class Config:
     reader_max_out: int = 512
     workers: int = int(os.getenv("RUCMEM_WORKERS", "6"))
 
+    # Utility-Guided Recall (feat/utility-recall): local answerability probes.
+    utility_guide: bool = os.getenv("RUCMEM_UTILITY", "1") == "1"
+    utility_probe_cap: int = int(os.getenv("RUCMEM_UTILITY_PROBE_CAP", "24"))
+
     @property
     def api_key(self) -> str:
         key = os.getenv("OPENROUTER_API_KEY") or os.getenv("OPENAI_API_KEY")
