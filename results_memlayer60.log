@@ -1,1 +1,209 @@
 memlayer: 2786 sessions to extract via qwen3:4b (subset: 10/type = 60 questions)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 8548.58it/s]
+memlayer: 20/2786 sessions | 125 items | 51K local tokens | 0.17/s | ETA 264 min
+memlayer: 40/2786 sessions | 251 items | 103K local tokens | 0.18/s | ETA 253 min
+memlayer: 60/2786 sessions | 379 items | 153K local tokens | 0.18/s | ETA 252 min
+memlayer: 80/2786 sessions | 510 items | 203K local tokens | 0.18/s | ETA 246 min
+memlayer: 100/2786 sessions | 649 items | 255K local tokens | 0.18/s | ETA 244 min
+memlayer: 120/2786 sessions | 769 items | 306K local tokens | 0.18/s | ETA 243 min
+memlayer: 140/2786 sessions | 962 items | 361K local tokens | 0.18/s | ETA 248 min
+memlayer: 160/2786 sessions | 1101 items | 413K local tokens | 0.18/s | ETA 245 min
+memlayer: 180/2786 sessions | 1241 items | 466K local tokens | 0.18/s | ETA 244 min
+memlayer: 200/2786 sessions | 1380 items | 517K local tokens | 0.18/s | ETA 242 min
+memlayer: 220/2786 sessions | 1504 items | 570K local tokens | 0.18/s | ETA 239 min
+memlayer: 240/2786 sessions | 1636 items | 621K local tokens | 0.18/s | ETA 236 min
+memlayer: 260/2786 sessions | 1775 items | 672K local tokens | 0.18/s | ETA 233 min
+memlayer: 280/2786 sessions | 1908 items | 723K local tokens | 0.18/s | ETA 231 min
+memlayer: 300/2786 sessions | 2044 items | 776K local tokens | 0.18/s | ETA 230 min
+memlayer: 320/2786 sessions | 2188 items | 826K local tokens | 0.18/s | ETA 230 min
+memlayer: 340/2786 sessions | 2315 items | 877K local tokens | 0.18/s | ETA 229 min
+memlayer: 360/2786 sessions | 2448 items | 929K local tokens | 0.18/s | ETA 228 min
+memlayer: 380/2786 sessions | 2578 items | 981K local tokens | 0.18/s | ETA 227 min
+memlayer: 400/2786 sessions | 2711 items | 1033K local tokens | 0.18/s | ETA 225 min
+memlayer: 420/2786 sessions | 2852 items | 1085K local tokens | 0.18/s | ETA 225 min
+memlayer: 440/2786 sessions | 2982 items | 1137K local tokens | 0.17/s | ETA 223 min
+memlayer: 460/2786 sessions | 3122 items | 1189K local tokens | 0.17/s | ETA 224 min
+memlayer: 480/2786 sessions | 3260 items | 1241K local tokens | 0.17/s | ETA 223 min
+memlayer: 500/2786 sessions | 3403 items | 1294K local tokens | 0.17/s | ETA 223 min
+memlayer: 520/2786 sessions | 3562 items | 1347K local tokens | 0.17/s | ETA 222 min
+memlayer: 540/2786 sessions | 3686 items | 1398K local tokens | 0.17/s | ETA 220 min
+memlayer: 560/2786 sessions | 3825 items | 1451K local tokens | 0.17/s | ETA 219 min
+memlayer: 580/2786 sessions | 3968 items | 1503K local tokens | 0.17/s | ETA 218 min
+memlayer: 600/2786 sessions | 4110 items | 1556K local tokens | 0.17/s | ETA 216 min
+memlayer: 620/2786 sessions | 4255 items | 1607K local tokens | 0.17/s | ETA 214 min
+memlayer: 640/2786 sessions | 4390 items | 1658K local tokens | 0.17/s | ETA 213 min
+memlayer: 660/2786 sessions | 4540 items | 1710K local tokens | 0.17/s | ETA 211 min
+memlayer: 680/2786 sessions | 4676 items | 1763K local tokens | 0.17/s | ETA 210 min
+memlayer: 700/2786 sessions | 4809 items | 1815K local tokens | 0.17/s | ETA 209 min
+memlayer: 720/2786 sessions | 4940 items | 1866K local tokens | 0.17/s | ETA 206 min
+memlayer: 740/2786 sessions | 5068 items | 1917K local tokens | 0.17/s | ETA 204 min
+memlayer: 760/2786 sessions | 5201 items | 1969K local tokens | 0.17/s | ETA 202 min
+memlayer: 780/2786 sessions | 5331 items | 2021K local tokens | 0.17/s | ETA 200 min
+memlayer: 800/2786 sessions | 5483 items | 2073K local tokens | 0.17/s | ETA 198 min
+memlayer: 820/2786 sessions | 5619 items | 2126K local tokens | 0.17/s | ETA 196 min
+memlayer: 840/2786 sessions | 5747 items | 2177K local tokens | 0.17/s | ETA 193 min
+memlayer: 860/2786 sessions | 5885 items | 2232K local tokens | 0.17/s | ETA 191 min
+memlayer: 880/2786 sessions | 6019 items | 2284K local tokens | 0.17/s | ETA 189 min
+memlayer: 900/2786 sessions | 6153 items | 2331K local tokens | 0.17/s | ETA 186 min
+memlayer: 920/2786 sessions | 6278 items | 2376K local tokens | 0.17/s | ETA 184 min
+memlayer: 940/2786 sessions | 6419 items | 2430K local tokens | 0.17/s | ETA 182 min
+memlayer: 960/2786 sessions | 6546 items | 2482K local tokens | 0.17/s | ETA 179 min
+memlayer: 980/2786 sessions | 6679 items | 2534K local tokens | 0.17/s | ETA 177 min
+memlayer: 1000/2786 sessions | 6819 items | 2586K local tokens | 0.11/s | ETA 271 min
+memlayer: 1020/2786 sessions | 6969 items | 2640K local tokens | 0.11/s | ETA 266 min
+memlayer: 1040/2786 sessions | 7097 items | 2692K local tokens | 0.11/s | ETA 261 min
+memlayer: 1060/2786 sessions | 7224 items | 2743K local tokens | 0.11/s | ETA 256 min
+memlayer: 1080/2786 sessions | 7355 items | 2793K local tokens | 0.11/s | ETA 251 min
+memlayer: 1100/2786 sessions | 7490 items | 2844K local tokens | 0.11/s | ETA 247 min
+memlayer: 1120/2786 sessions | 7616 items | 2897K local tokens | 0.11/s | ETA 243 min
+memlayer: 1140/2786 sessions | 7750 items | 2949K local tokens | 0.12/s | ETA 238 min
+memlayer: 1160/2786 sessions | 7876 items | 3000K local tokens | 0.12/s | ETA 234 min
+memlayer: 1180/2786 sessions | 8021 items | 3053K local tokens | 0.12/s | ETA 230 min
+memlayer: 1200/2786 sessions | 8177 items | 3108K local tokens | 0.12/s | ETA 227 min
+memlayer: 1220/2786 sessions | 8303 items | 3160K local tokens | 0.12/s | ETA 223 min
+memlayer: 1240/2786 sessions | 8448 items | 3211K local tokens | 0.12/s | ETA 219 min
+memlayer: 1260/2786 sessions | 8589 items | 3263K local tokens | 0.12/s | ETA 215 min
+memlayer: 1280/2786 sessions | 8728 items | 3315K local tokens | 0.12/s | ETA 211 min
+memlayer: 1300/2786 sessions | 8828 items | 3355K local tokens | 0.12/s | ETA 206 min
+memlayer: 1320/2786 sessions | 8904 items | 3385K local tokens | 0.12/s | ETA 202 min
+memlayer: 1340/2786 sessions | 8968 items | 3411K local tokens | 0.12/s | ETA 197 min
+memlayer: 1360/2786 sessions | 9052 items | 3439K local tokens | 0.12/s | ETA 193 min
+memlayer: 1380/2786 sessions | 9136 items | 3471K local tokens | 0.12/s | ETA 188 min
+memlayer: 1400/2786 sessions | 9209 items | 3498K local tokens | 0.13/s | ETA 184 min
+memlayer: 1420/2786 sessions | 9268 items | 3522K local tokens | 0.13/s | ETA 179 min
+memlayer: 1440/2786 sessions | 9343 items | 3551K local tokens | 0.13/s | ETA 175 min
+memlayer: 1460/2786 sessions | 9421 items | 3581K local tokens | 0.13/s | ETA 171 min
+memlayer: 1480/2786 sessions | 9495 items | 3610K local tokens | 0.13/s | ETA 167 min
+memlayer: 1500/2786 sessions | 9571 items | 3643K local tokens | 0.13/s | ETA 164 min
+memlayer: 1520/2786 sessions | 9647 items | 3675K local tokens | 0.13/s | ETA 160 min
+memlayer: 1540/2786 sessions | 9721 items | 3703K local tokens | 0.13/s | ETA 156 min
+memlayer: 1560/2786 sessions | 9795 items | 3732K local tokens | 0.13/s | ETA 152 min
+memlayer: 1580/2786 sessions | 9863 items | 3759K local tokens | 0.14/s | ETA 149 min
+memlayer: 1600/2786 sessions | 9933 items | 3790K local tokens | 0.14/s | ETA 145 min
+memlayer: 1620/2786 sessions | 10026 items | 3821K local tokens | 0.14/s | ETA 142 min
+memlayer: 1640/2786 sessions | 10126 items | 3856K local tokens | 0.14/s | ETA 139 min
+memlayer: 1660/2786 sessions | 10187 items | 3877K local tokens | 0.14/s | ETA 135 min
+memlayer: 1680/2786 sessions | 10295 items | 3914K local tokens | 0.14/s | ETA 132 min
+memlayer: 1700/2786 sessions | 10385 items | 3944K local tokens | 0.14/s | ETA 129 min
+memlayer: 1720/2786 sessions | 10444 items | 3969K local tokens | 0.14/s | ETA 125 min
+memlayer: 1740/2786 sessions | 10517 items | 3998K local tokens | 0.14/s | ETA 122 min
+memlayer: 1760/2786 sessions | 10601 items | 4028K local tokens | 0.14/s | ETA 119 min
+memlayer: 1780/2786 sessions | 10678 items | 4060K local tokens | 0.14/s | ETA 116 min
+memlayer: 1800/2786 sessions | 10758 items | 4089K local tokens | 0.15/s | ETA 113 min
+memlayer: 1820/2786 sessions | 10841 items | 4117K local tokens | 0.15/s | ETA 110 min
+memlayer: 1840/2786 sessions | 10925 items | 4146K local tokens | 0.15/s | ETA 107 min
+memlayer: 1860/2786 sessions | 11007 items | 4176K local tokens | 0.15/s | ETA 105 min
+memlayer: 1880/2786 sessions | 11085 items | 4208K local tokens | 0.15/s | ETA 102 min
+memlayer: 1900/2786 sessions | 11155 items | 4237K local tokens | 0.15/s | ETA 99 min
+memlayer: 1920/2786 sessions | 11248 items | 4267K local tokens | 0.15/s | ETA 96 min
+memlayer: 1940/2786 sessions | 11321 items | 4297K local tokens | 0.15/s | ETA 93 min
+memlayer: 1960/2786 sessions | 11397 items | 4324K local tokens | 0.15/s | ETA 91 min
+memlayer: 1980/2786 sessions | 11479 items | 4354K local tokens | 0.15/s | ETA 88 min
+memlayer: 2000/2786 sessions | 11564 items | 4385K local tokens | 0.15/s | ETA 85 min
+memlayer: 2020/2786 sessions | 11633 items | 4413K local tokens | 0.15/s | ETA 83 min
+memlayer: 2040/2786 sessions | 11761 items | 4449K local tokens | 0.15/s | ETA 80 min
+memlayer: 2060/2786 sessions | 11870 items | 4485K local tokens | 0.16/s | ETA 78 min
+memlayer: 2080/2786 sessions | 11976 items | 4516K local tokens | 0.16/s | ETA 76 min
+memlayer: 2100/2786 sessions | 12078 items | 4550K local tokens | 0.16/s | ETA 73 min
+memlayer: 2120/2786 sessions | 12179 items | 4582K local tokens | 0.16/s | ETA 71 min
+memlayer: 2140/2786 sessions | 12284 items | 4616K local tokens | 0.16/s | ETA 68 min
+memlayer: 2160/2786 sessions | 12382 items | 4647K local tokens | 0.16/s | ETA 66 min
+memlayer: 2180/2786 sessions | 12474 items | 4679K local tokens | 0.16/s | ETA 64 min
+memlayer: 2200/2786 sessions | 12580 items | 4713K local tokens | 0.16/s | ETA 61 min
+memlayer: 2220/2786 sessions | 12690 items | 4748K local tokens | 0.16/s | ETA 59 min
+memlayer: 2240/2786 sessions | 12799 items | 4783K local tokens | 0.16/s | ETA 57 min
+memlayer: 2260/2786 sessions | 12908 items | 4814K local tokens | 0.16/s | ETA 55 min
+memlayer: 2280/2786 sessions | 13007 items | 4848K local tokens | 0.16/s | ETA 52 min
+memlayer: 2300/2786 sessions | 13110 items | 4883K local tokens | 0.16/s | ETA 50 min
+memlayer: 2320/2786 sessions | 13215 items | 4914K local tokens | 0.16/s | ETA 48 min
+memlayer: 2340/2786 sessions | 13320 items | 4948K local tokens | 0.16/s | ETA 46 min
+memlayer: 2360/2786 sessions | 13417 items | 4980K local tokens | 0.16/s | ETA 43 min
+memlayer: 2380/2786 sessions | 13501 items | 5010K local tokens | 0.16/s | ETA 41 min
+memlayer: 2400/2786 sessions | 13602 items | 5045K local tokens | 0.16/s | ETA 39 min
+memlayer: 2420/2786 sessions | 13703 items | 5078K local tokens | 0.17/s | ETA 37 min
+memlayer: 2440/2786 sessions | 13816 items | 5110K local tokens | 0.17/s | ETA 35 min
+memlayer: 2460/2786 sessions | 13938 items | 5144K local tokens | 0.17/s | ETA 33 min
+memlayer: 2480/2786 sessions | 14054 items | 5178K local tokens | 0.17/s | ETA 31 min
+memlayer: 2500/2786 sessions | 14151 items | 5209K local tokens | 0.17/s | ETA 29 min
+memlayer: 2520/2786 sessions | 14252 items | 5245K local tokens | 0.17/s | ETA 26 min
+memlayer: 2540/2786 sessions | 14358 items | 5280K local tokens | 0.17/s | ETA 24 min
+memlayer: 2560/2786 sessions | 14465 items | 5313K local tokens | 0.17/s | ETA 22 min
+memlayer: 2580/2786 sessions | 14561 items | 5346K local tokens | 0.17/s | ETA 20 min
+memlayer: 2600/2786 sessions | 14661 items | 5381K local tokens | 0.17/s | ETA 18 min
+memlayer: 2620/2786 sessions | 14767 items | 5415K local tokens | 0.17/s | ETA 16 min
+memlayer: 2640/2786 sessions | 14871 items | 5453K local tokens | 0.17/s | ETA 14 min
+memlayer: 2660/2786 sessions | 14975 items | 5489K local tokens | 0.17/s | ETA 12 min
+memlayer: 2680/2786 sessions | 15078 items | 5520K local tokens | 0.17/s | ETA 10 min
+memlayer: 2700/2786 sessions | 15187 items | 5555K local tokens | 0.17/s | ETA 8 min
+memlayer: 2720/2786 sessions | 15314 items | 5592K local tokens | 0.17/s | ETA 6 min
+memlayer: 2740/2786 sessions | 15431 items | 5629K local tokens | 0.17/s | ETA 4 min
+memlayer: 2760/2786 sessions | 15532 items | 5659K local tokens | 0.17/s | ETA 3 min
+memlayer: 2780/2786 sessions | 15629 items | 5692K local tokens | 0.17/s | ETA 1 min
+memlayer done: 2786 sessions, 15657 items, 5702K local tokens (API tokens: 0) in 268.1 min
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+reader: 10 questions to run (run_id=rucmem-memlayer-60, budget=6000)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 12517.12it/s]
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 9914.00it/s]
+reader: 10/10 done
+reader finished: 10 new predictions -> /Users/xilin/work/RUCmem/results/rucmem-memlayer-60.predictions.jsonl
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+reader: 10 questions to run (run_id=rucmem-memlayer-60, budget=6000)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 12487.53it/s]
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 11711.44it/s]
+reader: 10/10 done
+reader finished: 10 new predictions -> /Users/xilin/work/RUCmem/results/rucmem-memlayer-60.predictions.jsonl
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+reader: 10 questions to run (run_id=rucmem-memlayer-60, budget=6000)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 20374.12it/s]
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 22630.20it/s]
+reader: 10/10 done
+reader finished: 10 new predictions -> /Users/xilin/work/RUCmem/results/rucmem-memlayer-60.predictions.jsonl
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+reader: 10 questions to run (run_id=rucmem-memlayer-60, budget=6000)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 15211.43it/s]
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 14956.69it/s]
+reader: 10/10 done
+reader finished: 10 new predictions -> /Users/xilin/work/RUCmem/results/rucmem-memlayer-60.predictions.jsonl
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+reader: 10 questions to run (run_id=rucmem-memlayer-60, budget=6000)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 10966.58it/s]
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 10664.59it/s]
+reader: 10/10 done
+reader finished: 10 new predictions -> /Users/xilin/work/RUCmem/results/rucmem-memlayer-60.predictions.jsonl
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+reader: 10 questions to run (run_id=rucmem-memlayer-60, budget=6000)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 11565.76it/s]
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 22207.33it/s]
+reader: 10/10 done
+reader finished: 10 new predictions -> /Users/xilin/work/RUCmem/results/rucmem-memlayer-60.predictions.jsonl
+judge: 60 predictions (model=openai/gpt-4o-2024-08-06)
+judge: 25/60
+judge: 50/60
+judge finished: 60 -> /Users/xilin/work/RUCmem/results/rucmem-memlayer-60.judgments.jsonl
+
+=== rucmem-memlayer-60: accuracy (60 judged) ===
+  knowledge-update                8/  10   80.00%
+  multi-session                   5/  10   50.00%
+  single-session-assistant       10/  10  100.00%
+  single-session-preference       8/  10   80.00%
+  single-session-user             8/  10   80.00%
+  temporal-reasoning              8/  10   80.00%
+  TOTAL                          47/  60   78.33%
+
+=== token ledger ===
+  build   API tokens : 0 (zero-LLM build; local embeddings only)
+  reader  prompt     : total 358,258  avg 5,971.0  max 6,191
+  reader  completion : total 5,896  avg 98.3
+  query   total/question avg: 6,069.2 (gate: <= 9,190)
+  judge   tokens     : 14,592 (evaluation cost, not query cost)
+
+=== evidence recall (n=60, abstention excluded) ===
+  strict session recall    : 86.67%
+  fractional session recall: 89.22%
+PAIRED COMPARISON on 60 questions:
+  v1 (no memlayer): 46/60
+  memlayer:         47/60
+  flips: +3 (wrong->right) / -2 (right->wrong)
+  up:   ['3a704032', '7161e7e2', '75832dbd']
+  down: ['118b2229', '6d550036']
