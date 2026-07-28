@@ -99,13 +99,12 @@ def build_evidence(
         info["probe"] = {
             "n": len(probed),
             "local_tokens": local_tokens,
-            "yes": sum(p["answerable"] == "yes" for p in probes),
-            "partial": sum(p["answerable"] == "partial" for p in probes),
+            "verified": sum(s > 0 for s in uscores),
             "applied": any(s > 0 for s in uscores),
         }
-        if info["probe"]["applied"]:  # all-"no" falls back to pure rerank order
-            order = sorted(zip(probed, uscores), key=lambda t: (-t[1], -t[0].score))
-            blocks = [b for b, _ in order] + blocks[CFG.utility_probe_cap:]
+        if info["probe"]["applied"]:  # no verified quotes -> keep rerank order
+            # stable partition: verified-quote blocks first, both halves keep rerank order
+            blocks = [b for b, s in zip(probed, uscores) if s > 0] +                      [b for b, s in zip(probed, uscores) if s == 0] +                      blocks[CFG.utility_probe_cap:]
 
     # 3. type-aware selection under hard budget
     selected: list[Block] = []
