@@ -54,21 +54,21 @@ python -m rucmem.cli judge           # 官方 judge
 python -m rucmem.cli report          # 精度分项 + 四象限 token 账本
 ```
 
-## 冻结结果(v3,2026-07-29)
+## 冻结结果(v4,2026-07-29)
 
 LongMemEval-S cleaned 500 题,官方分题型 judge(gpt-4o-2024-08-06):
 
-- **总精度 77.60%(388/500),超过出题方 RecMem 论文方法(76.8)**;分项:
-  assistant 98.2 / user 85.7 / knowledge-update 83.3 / preference 76.7 /
-  temporal 70.7 / multi-session 68.4
+- **总精度 78.00%(390/500),超过出题方 RecMem 论文方法(76.8)**;分项:
+  assistant 98.2 / user 85.7 / knowledge-update 84.6 / preference 76.7 /
+  temporal 73.7 / multi-session 66.2
 - **构建 API token = 0**(本地 embedding:19,195 sessions / 199,509 messages / 253,956 chunks)
-- **查询 token**:平均 5,998/题(门限 9,190)
+- **查询 token**:平均 6,076/题(门限 9,190)
 - strict session recall **93.62%** / fractional **95.28%**(弃答题除外)
-- 产物:`results/rucmem-aggr-500.{predictions,judgments}.jsonl`
+- 产物:`results/rucmem-v4-500.{predictions,judgments}.jsonl`
 
-版本史:v1(75.80%,tag v1-75.80)→ +Reader 题型强化 76.80% → +计数题穷举台账
-77.20%(tag v2-77.20)→ +结构化盘点表 **77.60%**(tag v3-77.60)。
-消融与各分支实验见 docs/ 实验记录。
+版本史:v1(75.80%)→ +Reader 题型强化 76.80% → +计数题穷举台账 77.20%(v2)
+→ +结构化盘点表 77.60%(v3)→ +代码化日期算术 **78.00%**(tag v4-78.00)。
+四级改进均经 500 题配对验证;消融与各分支实验见 docs/ 实验记录。
 
 ## 目录
 
