@@ -106,7 +106,7 @@ def run_reader(run_id: str, limit: int | None = None, qtypes: set[str] | None = 
                 " WHERE h.question_id = %s",
                 (q.question_id,),
             ).fetchall())
-            cands = retrieve(conn, q.question_id, q.question)
+            cands = retrieve(conn, q.question_id, q.question, q.question_type)
             blocks = build_evidence(
                 conn, q.question_type, q.question, cands, dates, n_turns,
                 CFG.evidence_budget, q.question_id,

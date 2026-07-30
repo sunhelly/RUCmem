@@ -1,0 +1,35 @@
+reader: 10 questions to run (run_id=rucmem-memagg2-60, budget=6000)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 20101.31it/s]
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 23574.96it/s]
+reader: 10/10 done
+reader finished: 10 new predictions -> /Users/xilin/work/RUCmem/results/rucmem-memagg2-60.predictions.jsonl
+reader: 10 questions to run (run_id=rucmem-memagg2-60, budget=6000)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 9699.90it/s]
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 22618.71it/s]
+reader: 10/10 done
+reader finished: 10 new predictions -> /Users/xilin/work/RUCmem/results/rucmem-memagg2-60.predictions.jsonl
+reader: 10 questions to run (run_id=rucmem-memagg2-60, budget=6000)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 20437.48it/s]
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 24911.01it/s]
+reader: 10/10 done
+reader finished: 10 new predictions -> /Users/xilin/work/RUCmem/results/rucmem-memagg2-60.predictions.jsonl
+reader: 10 questions to run (run_id=rucmem-memagg2-60, budget=6000)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 21145.25it/s]
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 23438.86it/s]
+reader: 10/10 done
+reader finished: 10 new predictions -> /Users/xilin/work/RUCmem/results/rucmem-memagg2-60.predictions.jsonl
+reader: 10 questions to run (run_id=rucmem-memagg2-60, budget=6000)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 21124.91it/s]
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 25264.96it/s]
+reader: 10/10 done
+reader finished: 10 new predictions -> /Users/xilin/work/RUCmem/results/rucmem-memagg2-60.predictions.jsonl
+reader: 10 questions to run (run_id=rucmem-memagg2-60, budget=6000)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 22225.18it/s]
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 24151.82it/s]
+reader: 10/10 done
+reader finished: 10 new predictions -> /Users/xilin/work/RUCmem/results/rucmem-memagg2-60.predictions.jsonl
+judge: 60 predictions (model=openai/gpt-4o-2024-08-06)
+judge: 25/60
+judge: 50/60
+judge finished: 60 -> /Users/xilin/work/RUCmem/results/rucmem-memagg2-60.judgments.jsonl
+GATE2 (60): v3 48 vs MEMAGG2 47 | +1 ['0edc2aef'] / -2 ['b46e15ed', 'gpt4_d84a3211']

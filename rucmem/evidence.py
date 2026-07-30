@@ -92,7 +92,18 @@ def build_evidence(
     for c, s in zip(pool, rerank_scores(query_text, texts)):
         c.rerank = s
     pool.sort(key=lambda c: -c.rerank)
-    top = pool[: CFG.rerank_keep]
+    # memory-route governance: candidates recalled ONLY by the memory route get
+    # at most memory_seat_cap of the rerank_keep seats (budget-squeeze fix, see
+    # docs/实验记录_memlayer分支_60题_20260727.md)
+    top, mem_seats = [], 0
+    for c in pool:
+        if len(top) >= CFG.rerank_keep:
+            break
+        if set(c.ranks) == {"memory"}:
+            if mem_seats >= CFG.memory_seat_cap:
+                continue
+            mem_seats += 1
+        top.append(c)
 
     # 2. expand to raw turns and merge per-session spans
     blocks = _expand_and_merge(top, n_turns)

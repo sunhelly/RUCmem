@@ -45,6 +45,7 @@ class Config:
     expand_turns: int = 2
     block_token_cap: int = 1600
     turn_token_cap: int = 600
+    memory_seat_cap: int = int(os.getenv("RUCMEM_MEMORY_SEAT_CAP", "12"))
     enum_mentions_per_session: int = 4
     enum_snippet_tokens: int = 90
     enum_ledger_frac: float = float(os.getenv("RUCMEM_ENUM_LEDGER_FRAC", "0.6"))

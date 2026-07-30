@@ -37,7 +37,7 @@ def _fuse(routes: dict[str, list[Candidate]]) -> list[Candidate]:
     return sorted(merged.values(), key=lambda c: -c.rrf)
 
 
-def retrieve(conn, question_id: str, query_text: str) -> list[Candidate]:
+def retrieve(conn, question_id: str, query_text: str, question_type: str = "") -> list[Candidate]:
     qvec = str(list(map(float, embed_query(query_text))))
     routes: dict[str, list[Candidate]] = {}
 
@@ -79,10 +79,17 @@ def retrieve(conn, question_id: str, query_text: str) -> list[Candidate]:
 
     import os
 
+    # Memories are cross-session aggregation tools: route them only to question
+    # types with headroom (multi-session non-counting, knowledge-update) — the
+    # enum ledger already covers counting, and single-session types only suffer
+    # displacement (gate evidence: docs/实验记录_memagg分支).
     if os.getenv("RUCMEM_USE_MEMORY_ROUTE") == "1" and _memories_populated(conn):
-        from .memlayer import memory_route
+        from .enumeration import is_enumeration
 
-        routes["memory"] = [Candidate(*r) for r in memory_route(conn, question_id, qvec)]
+        if question_type in ("multi-session", "knowledge-update") and not is_enumeration(question_type, query_text):
+            from .memlayer import memory_route
+
+            routes["memory"] = [Candidate(*r) for r in memory_route(conn, question_id, qvec)]
 
     return _fuse(routes)
 

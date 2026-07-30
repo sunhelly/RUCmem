@@ -27,6 +27,7 @@ def main() -> None:
 
     p = sub.add_parser("memlayer")
     p.add_argument("--limit-sessions", type=int)
+    p.add_argument("--questions-per-type", type=int)
 
     args = ap.parse_args()
 
@@ -55,7 +56,7 @@ def main() -> None:
         report(args.run_id)
     elif args.cmd == "memlayer":
         from .memlayer import extract_all
-        extract_all(args.limit_sessions)
+        extract_all(args.limit_sessions, args.questions_per_type)
 
 
 if __name__ == "__main__":
