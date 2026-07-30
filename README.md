@@ -54,19 +54,20 @@ python -m rucmem.cli judge           # 官方 judge
 python -m rucmem.cli report          # 精度分项 + 四象限 token 账本
 ```
 
-## 冻结结果(v1,2026-07-26)
+## 冻结结果(v2,2026-07-29)
 
 LongMemEval-S cleaned 500 题,官方分题型 judge(gpt-4o-2024-08-06):
 
-- **总精度 75.80%(379/500)**;分项:assistant 98.2 / user 87.1 / knowledge-update 83.3 /
-  preference 73.3 / temporal 71.4 / multi-session 60.9
+- **总精度 77.20%(386/500),超过出题方 RecMem 论文方法(76.8)**;分项:
+  assistant 98.2 / user 85.7 / knowledge-update 83.3 / preference 80.0 /
+  temporal 72.2 / multi-session 64.7
 - **构建 API token = 0**(本地 embedding:19,195 sessions / 199,509 messages / 253,956 chunks)
-- **查询 token**:平均 6,003/题,最大 6,216(门限 9,190)
-- strict session recall 88.09% / fractional 90.67%(弃答题除外)
-- 产物:`results/rucmem-v1.{predictions,judgments}.jsonl` + `rucmem-v1.run.log`
+- **查询 token**:平均 5,940/题(门限 9,190)
+- strict session recall **93.62%** / fractional **95.28%**(弃答题除外)
+- 产物:`results/rucmem-enum-500.{predictions,judgments}.jsonl`
 
-消融结论(产物已清理,仅留结论):候选池加倍或预算提到 8K 均降精度
-(74.8%/73.4%),瓶颈在重排器深池排序精度而非召回量;v1 配置为最优冻结版。
+版本史:v1(75.80%,2026-07-26,tag v1-75.80)→ +Reader 题型强化 76.80%
+→ +计数题穷举台账 **77.20%**(tag v2-77.20)。消融与各分支实验见 docs/ 实验记录。
 
 ## 目录
 

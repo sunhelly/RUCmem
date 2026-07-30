@@ -1,7 +1,7 @@
 # RUCmem — LongMemEval-S 500 题测试说明
 
 > 交付给第三方复测用。按本文操作,可从零复现 RUCmem 在 LongMemEval-S 上的
-> 冻结结果:**总精度 75.80%(379/500),构建 API token = 0,查询平均 6,003 token/题**。
+> 冻结结果:**v2:总精度 77.20%(386/500),构建 API token = 0,查询平均 5,940 token/题**。
 > 一键脚本:`bash scripts/run_longmemeval.sh all`;本文是脚本每一步的展开说明。
 
 ## 1. 系统与硬件要求
@@ -79,7 +79,7 @@ run/judge 按 question_id 跳过已完成的题。**重跑一个全新实验**:�
 冻结参考值(RUN_ID=rucmem-v1,2026-07-26):
 
 ```
-TOTAL 379/500 = 75.80%
+TOTAL 386/500 = 77.20%  (v2;v1 历史基线为 379/500 = 75.80%)
   single-session-assistant 98.21 | single-session-user 87.14 | knowledge-update 83.33
   single-session-preference 73.33 | temporal-reasoning 71.43 | multi-session 60.90
 reader prompt avg 5,937 / max 6,216;query total avg 6,003
