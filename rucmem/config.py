@@ -49,7 +49,7 @@ class Config:
     enum_snippet_tokens: int = 90
     enum_ledger_frac: float = float(os.getenv("RUCMEM_ENUM_LEDGER_FRAC", "0.6"))
     evidence_budget: int = int(os.getenv("RUCMEM_BUDGET", "6000"))
-    reader_max_out: int = 512
+    reader_max_out: int = int(os.getenv("RUCMEM_READER_MAX_OUT", "900"))
     workers: int = int(os.getenv("RUCMEM_WORKERS", "6"))
 
     @property
