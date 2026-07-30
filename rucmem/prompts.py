@@ -50,12 +50,17 @@ READER_USER = (
 
 
 def reader_messages(question_type, question, question_date, evidence_blocks):
+    from .enumeration import ENUM_HINT, is_enumeration
+
+    type_hint = TYPE_HINTS.get(question_type, "")
+    if is_enumeration(question_type, question):
+        type_hint = ENUM_HINT
     evidence = "\n\n".join(b.text for b in evidence_blocks)
     return [
         {
             "role": "system",
             "content": READER_SYSTEM.format(
-                question_date=question_date, type_hint=TYPE_HINTS.get(question_type, "")
+                question_date=question_date, type_hint=type_hint
             ),
         },
         {

@@ -45,6 +45,9 @@ class Config:
     expand_turns: int = 2
     block_token_cap: int = 1600
     turn_token_cap: int = 600
+    enum_mentions_per_session: int = 4
+    enum_snippet_tokens: int = 90
+    enum_ledger_frac: float = float(os.getenv("RUCMEM_ENUM_LEDGER_FRAC", "0.6"))
     evidence_budget: int = int(os.getenv("RUCMEM_BUDGET", "6000"))
     reader_max_out: int = 512
     workers: int = int(os.getenv("RUCMEM_WORKERS", "6"))

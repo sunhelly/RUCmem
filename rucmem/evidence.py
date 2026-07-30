@@ -68,7 +68,24 @@ def build_evidence(
     dates: dict[str, str],
     n_turns: dict[str, int],
     budget: int,
+    question_id: str | None = None,
 ) -> list[Block]:
+    # 0. enumeration mode (feat/event-agg): counting questions get an exhaustive
+    # chronological instance ledger with first claim on the budget.
+    ledger: list[Block] = []
+    if question_id is not None:
+        from .enumeration import instance_ledger, is_enumeration, marker_terms
+
+        if is_enumeration(question_type, query_text):
+            terms = marker_terms(conn, question_id, query_text)
+            ledger, _, _ = instance_ledger(
+                conn, question_id, terms, dates, int(budget * CFG.enum_ledger_frac), query_text
+            )
+            if ledger:
+                ledger[0].text = "=== Mentions across sessions (chronological) ===\n" + ledger[0].text
+                ledger[0].tokens = count(ledger[0].text)
+                budget = budget - sum(b.tokens for b in ledger)
+
     # 1. cross-encoder rerank of fused candidates (local, free)
     pool = cands[: max(CFG.rerank_keep * 3, 90)]
     texts = [f"[{dates.get(c.session_id, '')}] {truncate(c.content, 460)}" for c in pool]
@@ -86,6 +103,9 @@ def build_evidence(
     # 3. type-aware selection under hard budget
     selected: list[Block] = []
     used = 0
+    if ledger:  # avoid double-spending budget on sessions the ledger covers
+        covered = {b.session_id for b in ledger}
+        blocks = [b for b in blocks if b.session_id not in covered]
     if question_type == "multi-session":
         # diversity first: best block per distinct session
         seen: set[str] = set()
@@ -105,4 +125,7 @@ def build_evidence(
     # 4. presentation order: chronological for time-sensitive types
     if question_type in ("temporal-reasoning", "knowledge-update"):
         selected.sort(key=lambda b: (parse_date(b.session_date) is None, parse_date(b.session_date) or 0))
-    return selected
+    if ledger and selected:
+        selected[0].text = "=== Additional context ===\n" + selected[0].text
+        selected[0].tokens = count(selected[0].text)
+    return ledger + selected

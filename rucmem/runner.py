@@ -108,7 +108,8 @@ def run_reader(run_id: str, limit: int | None = None, qtypes: set[str] | None = 
             ).fetchall())
             cands = retrieve(conn, q.question_id, q.question)
             blocks = build_evidence(
-                conn, q.question_type, q.question, cands, dates, n_turns, CFG.evidence_budget
+                conn, q.question_type, q.question, cands, dates, n_turns,
+                CFG.evidence_budget, q.question_id,
             )
             messages = reader_messages(q.question_type, q.question, q.question_date, blocks)
             meta = {
