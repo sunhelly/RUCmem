@@ -56,6 +56,13 @@ def reader_messages(question_type, question, question_date, evidence_blocks):
     if is_enumeration(question_type, question):
         type_hint = ENUM_HINT
     evidence = "\n\n".join(b.text for b in evidence_blocks)
+    if question_type == "temporal-reasoning":
+        from .datemath import DATE_HINT, reference_card
+
+        card = reference_card(question_date, evidence_blocks)
+        if card:
+            evidence = evidence + "\n\n" + card
+            type_hint = type_hint + DATE_HINT
     return [
         {
             "role": "system",
