@@ -65,6 +65,8 @@ LongMemEval-S cleaned 500 题,官方分题型 judge(gpt-4o-2024-08-06):
 - **查询 token**:平均 6,076/题(门限 9,190)
 - strict session recall **93.62%** / fractional **95.28%**(弃答题除外)
 - 产物:`results/rucmem-v4-500.{predictions,judgments}.jsonl`
+- **LoCoMo(1,540 题,剔除 adversarial):83.77%**,temporal 85.1 / single-hop 91.1,
+  查询均 6,171/题、构建 0 API token —— 见 [docs/测试结果_LoCoMo_20260730.md](docs/测试结果_LoCoMo_20260730.md)
 
 版本史:v1(75.80%)→ +Reader 题型强化 76.80% → +计数题穷举台账 77.20%(v2)
 → +结构化盘点表 77.60%(v3)→ +代码化日期算术 **78.00%**(tag v4-78.00)。

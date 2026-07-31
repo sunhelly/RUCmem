@@ -1,3 +1,244 @@
 reader: 1540 questions to run (run_id=rucmem-v4-locomo, budget=6000)
 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 9865.68it/s]
 Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 10177.08it/s]
+reader: 10/1540 done
+reader: 20/1540 done
+reader: 30/1540 done
+reader: 40/1540 done
+reader: 50/1540 done
+reader: 60/1540 done
+reader: 70/1540 done
+reader: 80/1540 done
+reader: 90/1540 done
+reader: 100/1540 done
+reader: 110/1540 done
+reader: 120/1540 done
+reader: 130/1540 done
+reader: 140/1540 done
+reader: 150/1540 done
+reader: 160/1540 done
+reader: 170/1540 done
+reader: 180/1540 done
+reader: 190/1540 done
+reader: 200/1540 done
+reader: 210/1540 done
+reader: 220/1540 done
+reader: 230/1540 done
+reader: 240/1540 done
+reader: 250/1540 done
+reader: 260/1540 done
+reader: 270/1540 done
+reader: 280/1540 done
+reader: 290/1540 done
+reader: 300/1540 done
+reader: 310/1540 done
+reader: 320/1540 done
+reader: 330/1540 done
+reader: 340/1540 done
+reader: 350/1540 done
+reader: 360/1540 done
+reader: 370/1540 done
+reader: 380/1540 done
+reader: 390/1540 done
+reader: 400/1540 done
+reader: 410/1540 done
+reader: 420/1540 done
+reader: 430/1540 done
+reader: 440/1540 done
+reader: 450/1540 done
+reader: 460/1540 done
+reader: 470/1540 done
+reader: 480/1540 done
+reader: 490/1540 done
+reader: 500/1540 done
+reader: 510/1540 done
+reader: 520/1540 done
+reader: 530/1540 done
+reader: 540/1540 done
+reader: 550/1540 done
+reader: 560/1540 done
+reader: 570/1540 done
+reader: 580/1540 done
+reader: 590/1540 done
+reader: 600/1540 done
+reader: 610/1540 done
+reader: 620/1540 done
+reader: 630/1540 done
+reader: 640/1540 done
+reader: 650/1540 done
+reader: 660/1540 done
+reader: 670/1540 done
+reader: 680/1540 done
+reader: 690/1540 done
+reader: 700/1540 done
+reader: 710/1540 done
+reader: 720/1540 done
+reader: 730/1540 done
+reader: 740/1540 done
+reader: 750/1540 done
+reader: 760/1540 done
+reader: 770/1540 done
+reader: 780/1540 done
+reader: 790/1540 done
+reader: 800/1540 done
+reader: 810/1540 done
+reader: 820/1540 done
+reader: 830/1540 done
+reader: 840/1540 done
+reader: 850/1540 done
+reader: 860/1540 done
+reader: 870/1540 done
+reader: 880/1540 done
+reader: 890/1540 done
+reader: 900/1540 done
+reader: 910/1540 done
+reader: 920/1540 done
+reader: 930/1540 done
+reader: 940/1540 done
+reader: 950/1540 done
+reader: 960/1540 done
+reader: 970/1540 done
+reader: 980/1540 done
+reader: 990/1540 done
+reader: 1000/1540 done
+reader: 1010/1540 done
+reader: 1020/1540 done
+reader: 1030/1540 done
+reader: 1040/1540 done
+reader: 1050/1540 done
+reader: 1060/1540 done
+reader: 1070/1540 done
+reader: 1080/1540 done
+reader: 1090/1540 done
+reader: 1100/1540 done
+reader: 1110/1540 done
+reader: 1120/1540 done
+reader: 1130/1540 done
+reader: 1140/1540 done
+reader: 1150/1540 done
+reader: 1160/1540 done
+reader: 1170/1540 done
+reader: 1180/1540 done
+reader: 1190/1540 done
+reader: 1200/1540 done
+reader: 1210/1540 done
+reader: 1220/1540 done
+reader: 1230/1540 done
+reader: 1240/1540 done
+reader: 1250/1540 done
+reader: 1260/1540 done
+reader: 1270/1540 done
+reader: 1280/1540 done
+reader: 1290/1540 done
+reader: 1300/1540 done
+reader: 1310/1540 done
+reader: 1320/1540 done
+reader: 1330/1540 done
+reader: 1340/1540 done
+reader: 1350/1540 done
+reader: 1360/1540 done
+reader: 1370/1540 done
+reader: 1380/1540 done
+reader: 1390/1540 done
+reader: 1400/1540 done
+reader: 1410/1540 done
+reader: 1420/1540 done
+reader: 1430/1540 done
+reader: 1440/1540 done
+reader: 1450/1540 done
+reader: 1460/1540 done
+reader: 1470/1540 done
+reader: 1480/1540 done
+reader: 1490/1540 done
+reader: 1500/1540 done
+reader: 1510/1540 done
+reader: 1520/1540 done
+reader: 1530/1540 done
+reader: 1540/1540 done
+reader finished: 1540 new predictions -> /Users/xilin/work/RUCmem/results/rucmem-v4-locomo.predictions.jsonl
+judge: 1540 predictions (model=openai/gpt-4o-2024-08-06)
+judge: 25/1540
+judge: 50/1540
+judge: 75/1540
+judge: 100/1540
+judge: 125/1540
+judge: 150/1540
+judge: 175/1540
+judge: 200/1540
+judge: 225/1540
+judge: 250/1540
+judge: 275/1540
+judge: 300/1540
+judge: 325/1540
+judge: 350/1540
+judge: 375/1540
+judge: 400/1540
+judge: 425/1540
+judge: 450/1540
+judge: 475/1540
+judge: 500/1540
+judge: 525/1540
+judge: 550/1540
+judge: 575/1540
+judge: 600/1540
+judge: 625/1540
+judge: 650/1540
+judge: 675/1540
+judge: 700/1540
+judge: 725/1540
+judge: 750/1540
+judge: 775/1540
+judge: 800/1540
+judge: 825/1540
+judge: 850/1540
+judge: 875/1540
+judge: 900/1540
+judge: 925/1540
+judge: 950/1540
+judge: 975/1540
+judge: 1000/1540
+judge: 1025/1540
+judge: 1050/1540
+judge: 1075/1540
+judge: 1100/1540
+judge: 1125/1540
+judge: 1150/1540
+judge: 1175/1540
+judge: 1200/1540
+judge: 1225/1540
+judge: 1250/1540
+judge: 1275/1540
+judge: 1300/1540
+judge: 1325/1540
+judge: 1350/1540
+judge: 1375/1540
+judge: 1400/1540
+judge: 1425/1540
+judge: 1450/1540
+judge: 1475/1540
+judge: 1500/1540
+judge: 1525/1540
+judge finished: 1540 -> /Users/xilin/work/RUCmem/results/rucmem-v4-locomo.judgments.jsonl
+
+=== rucmem-v4-locomo: accuracy (1540 judged) ===
+  multi-session                 195/ 282   69.15%
+  single-session-user           822/ 937   87.73%
+  temporal-reasoning            273/ 321   85.05%
+  TOTAL                        1290/1540   83.77%
+
+=== token ledger ===
+  build   API tokens : 0 (zero-LLM build; local embeddings only)
+  reader  prompt     : total 9,426,347  avg 6,121.0  max 6,566
+  reader  completion : total 77,268  avg 50.2
+  query   total/question avg: 6,171.2 (gate: <= 9,190)
+  judge   tokens     : 286,501 (evaluation cost, not query cost)
+
+=== evidence recall (n=1536, abstention excluded) ===
+  strict session recall    : 92.25%
+  fractional session recall: 91.37%
+=== LoCoMo per-category (official categories) ===
+  cat1 multi-hop     195/ 282  69.15%
+  cat2 temporal      273/ 321  85.05%
+  cat3 open-domain    56/  96  58.33%
+  cat4 single-hop    766/ 841  91.08%
+  TOTAL             1290/1540  83.77%  (LLM-Judge, adversarial excluded)
