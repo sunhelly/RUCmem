@@ -66,7 +66,7 @@ LongMemEval-S cleaned 500 题,官方分题型 judge(gpt-4o-2024-08-06):
 - strict session recall **93.62%** / fractional **95.28%**(弃答题除外)
 - 产物:`results/rucmem-v4-500.{predictions,judgments}.jsonl`
 - **LoCoMo(1,540 题,剔除 adversarial):83.77%**,temporal 85.1 / single-hop 91.1,
-  查询均 6,171/题、构建 0 API token —— 见 [docs/测试结果_LoCoMo_20260730.md](docs/测试结果_LoCoMo_20260730.md)
+  查询均 6,171/题、构建 0 API token —— 见 [docs/测试结果_LoCoMo_1540题_20260730.md](docs/测试结果_LoCoMo_1540题_20260730.md)
 
 ## 答辩口径提醒(对外表述边界)
 
@@ -77,7 +77,7 @@ LongMemEval-S cleaned 500 题,官方分题型 judge(gpt-4o-2024-08-06):
    若评审要求接入 MemOS 本体检索:将 MemOS TreeTextMemory 指向同一 postgres
    后端、以 `search(mode="fast")` 并联召回路即可,管线其余部分不变。
 2. **召回率的基准口径**:strict session recall 93.62% 为 LongMemEval-S 口径;
-   LoCoMo 为 92.25%(见 docs/测试结果_LoCoMo_20260730.md)。PPT 第 3 页指标块
+   LoCoMo 为 92.25%(见 docs/测试结果_LoCoMo_1540题_20260730.md)。PPT 第 3 页指标块
    因空间未区分,引用时请注明基准。
 3. **记忆抽取层为可选档**:v4 交付版默认关闭(闸门实验证明其在当前体系无增量,
    docs/实验记录_memagg分支_20260729.md);构建 API token = 0 的结论不依赖该层。
