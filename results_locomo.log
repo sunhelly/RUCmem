@@ -155,7 +155,7 @@ reader: 1510/1540 done
 reader: 1520/1540 done
 reader: 1530/1540 done
 reader: 1540/1540 done
-reader finished: 1540 new predictions -> /Users/xilin/work/RUCmem/results/rucmem-v4-locomo.predictions.jsonl
+reader finished: 1540 new predictions -> results/rucmem-v4-locomo.predictions.jsonl
 judge: 1540 predictions (model=openai/gpt-4o-2024-08-06)
 judge: 25/1540
 judge: 50/1540
@@ -218,7 +218,7 @@ judge: 1450/1540
 judge: 1475/1540
 judge: 1500/1540
 judge: 1525/1540
-judge finished: 1540 -> /Users/xilin/work/RUCmem/results/rucmem-v4-locomo.judgments.jsonl
+judge finished: 1540 -> results/rucmem-v4-locomo.judgments.jsonl
 
 === rucmem-v4-locomo: accuracy (1540 judged) ===
   multi-session                 195/ 282   69.15%

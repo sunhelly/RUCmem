@@ -13,7 +13,7 @@ class Config:
     dsn: str = os.getenv("RUCMEM_DSN", "postgresql://rucmem:rucmem@127.0.0.1:54331/rucmem")
     dataset_path: str = os.getenv(
         "RUCMEM_DATASET",
-        "/Users/xilin/Documents/Codex/2026-07-16/ni-ge/work/longmemeval_s_download/longmemeval_s_cleaned.json",
+        str(PROJECT_ROOT / "data" / "longmemeval_s_cleaned.json"),
     )
     results_dir: Path = field(
         default_factory=lambda: Path(os.getenv("RUCMEM_RESULTS", str(PROJECT_ROOT / "results")))

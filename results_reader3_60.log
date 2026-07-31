@@ -2,36 +2,36 @@ reader: 10 questions to run (run_id=rucmem-reader3-60, budget=6000)
 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 21393.48it/s]
 Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 25883.85it/s]
 reader: 10/10 done
-reader finished: 10 new predictions -> /Users/xilin/work/RUCmem/results/rucmem-reader3-60.predictions.jsonl
+reader finished: 10 new predictions -> results/rucmem-reader3-60.predictions.jsonl
 reader: 10 questions to run (run_id=rucmem-reader3-60, budget=6000)
 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 22610.50it/s]
 Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 24427.77it/s]
 reader: 10/10 done
-reader finished: 10 new predictions -> /Users/xilin/work/RUCmem/results/rucmem-reader3-60.predictions.jsonl
+reader finished: 10 new predictions -> results/rucmem-reader3-60.predictions.jsonl
 reader: 10 questions to run (run_id=rucmem-reader3-60, budget=6000)
 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 21327.33it/s]
 Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 23980.70it/s]
 reader: 10/10 done
-reader finished: 10 new predictions -> /Users/xilin/work/RUCmem/results/rucmem-reader3-60.predictions.jsonl
+reader finished: 10 new predictions -> results/rucmem-reader3-60.predictions.jsonl
 reader: 10 questions to run (run_id=rucmem-reader3-60, budget=6000)
 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 21254.02it/s]
 Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 24535.03it/s]
 reader: 10/10 done
-reader finished: 10 new predictions -> /Users/xilin/work/RUCmem/results/rucmem-reader3-60.predictions.jsonl
+reader finished: 10 new predictions -> results/rucmem-reader3-60.predictions.jsonl
 reader: 10 questions to run (run_id=rucmem-reader3-60, budget=6000)
 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 10411.21it/s]
 Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 25327.07it/s]
 reader: 10/10 done
-reader finished: 10 new predictions -> /Users/xilin/work/RUCmem/results/rucmem-reader3-60.predictions.jsonl
+reader finished: 10 new predictions -> results/rucmem-reader3-60.predictions.jsonl
 reader: 10 questions to run (run_id=rucmem-reader3-60, budget=6000)
 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 21354.07it/s]
 Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 23992.57it/s]
 reader: 10/10 done
-reader finished: 10 new predictions -> /Users/xilin/work/RUCmem/results/rucmem-reader3-60.predictions.jsonl
+reader finished: 10 new predictions -> results/rucmem-reader3-60.predictions.jsonl
 judge: 60 predictions (model=openai/gpt-4o-2024-08-06)
 judge: 25/60
 judge: 50/60
-judge finished: 60 -> /Users/xilin/work/RUCmem/results/rucmem-reader3-60.judgments.jsonl
+judge finished: 60 -> results/rucmem-reader3-60.judgments.jsonl
 
 === rucmem-reader3-60: accuracy (60 judged) ===
   knowledge-update                9/  10   90.00%

@@ -14,12 +14,12 @@ reader: 100/133 done
 reader: 110/133 done
 reader: 120/133 done
 reader: 130/133 done
-reader finished: 133 new predictions -> /Users/xilin/work/RUCmem/results/rucmem-dm2-temporal.predictions.jsonl
+reader finished: 133 new predictions -> results/rucmem-dm2-temporal.predictions.jsonl
 judge: 133 predictions (model=openai/gpt-4o-2024-08-06)
 judge: 25/133
 judge: 50/133
 judge: 75/133
 judge: 100/133
 judge: 125/133
-judge finished: 133 -> /Users/xilin/work/RUCmem/results/rucmem-dm2-temporal.judgments.jsonl
+judge finished: 133 -> results/rucmem-dm2-temporal.judgments.jsonl
 TEMPORAL v2 (133): v3 94 vs DM2 100 | +9/-3 (abs downs: 0)

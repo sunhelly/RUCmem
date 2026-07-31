@@ -51,7 +51,7 @@ reader: 470/500 done
 reader: 480/500 done
 reader: 490/500 done
 reader: 500/500 done
-reader finished: 500 new predictions -> /Users/xilin/work/RUCmem/results/rucmem-enum-500.predictions.jsonl
+reader finished: 500 new predictions -> results/rucmem-enum-500.predictions.jsonl
 judge: 500 predictions (model=openai/gpt-4o-2024-08-06)
 judge: 25/500
 judge: 50/500
@@ -73,7 +73,7 @@ judge: 425/500
 judge: 450/500
 judge: 475/500
 judge: 500/500
-judge finished: 500 -> /Users/xilin/work/RUCmem/results/rucmem-enum-500.judgments.jsonl
+judge finished: 500 -> results/rucmem-enum-500.judgments.jsonl
 
 === rucmem-enum-500: accuracy (500 judged) ===
   knowledge-update               65/  78   83.33%
