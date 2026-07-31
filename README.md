@@ -68,6 +68,20 @@ LongMemEval-S cleaned 500 题,官方分题型 judge(gpt-4o-2024-08-06):
 - **LoCoMo(1,540 题,剔除 adversarial):83.77%**,temporal 85.1 / single-hop 91.1,
   查询均 6,171/题、构建 0 API token —— 见 [docs/测试结果_LoCoMo_20260730.md](docs/测试结果_LoCoMo_20260730.md)
 
+## 答辩口径提醒(对外表述边界)
+
+1. **"MemOS + PostgreSQL" 的准确含义**:本项目采用的是 **MemOS postgres 后端
+   兼容的存储契约**(`memos.memories`/`memos.edges` 表结构与记忆条目格式,与
+   MemOS 官方 `graph_dbs/postgres.py` 对齐)**+ 自研检索管线**(三路召回/RRF/
+   重排/回填/预算控制,见 PPT 第 2 页"表结构"措辞),并非运行 MemOS 框架本体。
+   若评审要求接入 MemOS 本体检索:将 MemOS TreeTextMemory 指向同一 postgres
+   后端、以 `search(mode="fast")` 并联召回路即可,管线其余部分不变。
+2. **召回率的基准口径**:strict session recall 93.62% 为 LongMemEval-S 口径;
+   LoCoMo 为 92.25%(见 docs/测试结果_LoCoMo_20260730.md)。PPT 第 3 页指标块
+   因空间未区分,引用时请注明基准。
+3. **记忆抽取层为可选档**:v4 交付版默认关闭(闸门实验证明其在当前体系无增量,
+   docs/实验记录_memagg分支_20260729.md);构建 API token = 0 的结论不依赖该层。
+
 版本史:v1(75.80%)→ +Reader 题型强化 76.80% → +计数题穷举台账 77.20%(v2)
 → +结构化盘点表 77.60%(v3)→ +代码化日期算术 **78.00%**(tag v4-78.00)。
 四级改进均经 500 题配对验证;消融与各分支实验见 docs/ 实验记录。
