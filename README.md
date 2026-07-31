@@ -3,7 +3,8 @@
 面向华为「难题5:面向长期运行 LLM Agent 的高效记忆构建和查询算法」的实现。
 
 - 设计方案:[docs/设计方案_MemOS+PG长期记忆系统.md](docs/设计方案_MemOS+PG长期记忆系统.md)
-- 测试结果报告:[docs/测试结果_LongMemEval-S_500题_20260726.md](docs/测试结果_LongMemEval-S_500题_20260726.md)
+- 测试结果报告(LongMemEval-S):[docs/测试结果_LongMemEval-S_500题_20260726.md](docs/测试结果_LongMemEval-S_500题_20260726.md)
+- 测试结果报告(LoCoMo):[docs/测试结果_LoCoMo_1540题_20260730.md](docs/测试结果_LoCoMo_1540题_20260730.md)
 - 复测指南:[docs/测试说明_LongMemEval-S.md](docs/测试说明_LongMemEval-S.md)
 - 汇报 PPT:[docs/RUCmem_三页汇报.pptx](docs/RUCmem_三页汇报.pptx)
 
